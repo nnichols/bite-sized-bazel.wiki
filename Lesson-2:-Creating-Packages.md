@@ -250,6 +250,10 @@ We'll learn more about that later, but these queries and visualization tools wil
 
 To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v2).
 
+[Previous - Lesson 1: Installing Bazel](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-1:-Installing-Bazel)
+|
+[Next - Lesson 3: Building Artifacts](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-3:-Building-Artifacts)
+
 ## Further Reading
 
 - [General Bazel Rules](https://bazel.build/reference/be/general)
