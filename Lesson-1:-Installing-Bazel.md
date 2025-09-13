@@ -131,6 +131,8 @@ bazel-testlogs
 At this point, we have a Bazel repository with no targets defined and the Bazel CLI installed.
 To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v1).
 
+[Next - Lesson 2: Creating Packages](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-2:-Creating-Packages)
+
 ## Further Reading
 
 - [Bazel Installation Guide](https://bazel.build/install)
