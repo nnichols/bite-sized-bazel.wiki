@@ -136,7 +136,7 @@ In this example, we'll be using both Python and Java.
 Since many developers already have one or more of these languages already installed on their machine, and to make sure this guide provides version-locked examples, we'll be using `pyenv` and `jEnv` to manage both.
 Please follow the installation instructions in their repositories.
 
-- [pyenv Installation]((https://github.com/pyenv/pyenv)
+- [pyenv Installation](https://github.com/pyenv/pyenv)
 - [jEnv Installation](https://github.com/jenv/jenv)
 
 ### Python
