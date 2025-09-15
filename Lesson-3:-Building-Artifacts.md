@@ -137,7 +137,7 @@ Since many developers already have one or more of these languages already instal
 Please follow the installation instructions in their repositories.
 
 - [pyenv Installation]((https://github.com/pyenv/pyenv)
-- [jEnv Installaction](https://github.com/jenv/jenv)
+- [jEnv Installation](https://github.com/jenv/jenv)
 
 ### Python
 
