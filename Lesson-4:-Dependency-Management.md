@@ -703,6 +703,8 @@ Because our query was scoped to the current repository (which is a shorthand ref
 For now, we know how to declare dependencies on internal and external resources, query the dependencies of our targets, and run binaries with Bazel.
 Next time, we'll explore another common Bazel command: `test`.
 
+To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v4).
+
 [Previous - Lesson 3: Building Artifacts](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-3:-Building-Artifacts)
 
 ## Further Reading
