@@ -356,6 +356,8 @@ As our project grows in complexity, we'll need to take care to intentionally org
 To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v3).
 
 [Previous - Lesson 2: Creating Packages](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-2:-Creating-Packages)
+|
+[Next - Lesson 4: Dependency Management](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-4:-Dependency-Management)
 
 ## Further Reading
 
