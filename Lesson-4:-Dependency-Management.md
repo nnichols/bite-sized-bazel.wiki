@@ -1,15 +1,15 @@
 # Dependency Management
 
 So far, the code we've written in this tutorial has been self-contained.
-In the real world, this is almost never the case.
-As we build software, it's natural to solve common problems and create abstractions that are reusable.
-Further, we often rely on the work of other developers and other organizations which have published libraries and frameworks we'd like to use.
+In the real world, this is rarely the case.
+As we build software, it's natural to solve common problems and create reusable abstractions.
+Further, we often rely on the work of other developers and other organizations that have published libraries and frameworks we'd like to use.
 Today, we'll see how internal and external dependencies are managed in Bazel.
 
 ## Authoring Libraries
 
 Most Bazel toolchains will contain functionality for creating shareable libraries in a reasonable format for the source language.
-For this lesson, we'll extend the two binaries in the `greeter` package to write greetings based on command line input.
+For this lesson, we'll extend the two binaries in the `greeter` package to write greetings based on command-line input.
 Handling strings from the command line is a common need, so let's create a standard library for Python and one for Java.
 
 ### Internal Python Library
@@ -127,10 +127,10 @@ public class Strings{
 }
 ```
 
-Note that in Java, the directory structure can have meaningful impact on the source code that is written.
+Note that in Java, the directory structure can have a meaningful impact on the source code that is written.
 In this case, the `package` statement is distinct from the concept of a package in Bazel.
 It is possible to build seams in code that are not perfect reflections of Bazel packages and targets.
-Depending on your needs, you may choose to organize code and the artifacts it compiles into in may different ways.
+Depending on your needs, you may choose to organize code and the artifacts it compiles into many different ways.
 For this tutorial, we'll stick to a similar pattern that we used for Python and update our BUILD file to reflect that.
 In `rules_java`, we use the `java_library` rule to make shareable libraries:
 
@@ -200,16 +200,17 @@ Hello, BazelCLI
 
 Now that we've built some internally usable dependencies, let's see how we can use artifacts from the broader Java and Python ecosystems.
 Most Bazel toolchains contain functions to configure and declare dependencies on external artifacts.
-To keep our builds reproducible, Bazel will generate lock files for both the first class dependencies we declare as well as the transitive dependencies they depend upon.
+To keep our builds reproducible, Bazel will generate lock files for both the first-class dependencies we declare as well as the transitive dependencies they depend upon.
 
 The implementation of these rules, declaration of dependencies, as well as the encoding of the lock file, are reflections of the languages and ecosystems they interact with.
 While working with external artifacts, artifact stores (like Pypi and Maven Central), and functionality outside of the code we write, there is a real possibility that our requests to Bazel can fail.
-For example, while downloading artifacts from a remote repository, our connection could be lost or blocked- In these cases, the underlying implementation of the Bazel rule will throw an exception which is surfaced back to the user.
+For example, while downloading artifacts from a remote repository, our connection could be lost or blocked. 
+In these cases, the underlying implementation of the Bazel rule will throw an exception, which is surfaced back to the user.
 In these cases, Bazel will act as a messenger and faithfully record and report the problem surfaced by the external software.
 
 As you run into these cases, it will be important to carefully read the output from Bazel commands to understand the nature of the root cause.
-The quality of feedback and ease of resolution is representative of the external ecosystems Bazel interacts with.
-This guide will walk through basic interactions with two public available artifact stores: [Maven Central](https://repo.maven.apache.org/maven2/) and [Pypi](https://pypi.org/).
+The quality of feedback and ease of resolution are representative of the external ecosystems Bazel interacts with.
+This guide will walk through basic interactions with two publicly available artifact stores: [Maven Central](https://repo.maven.apache.org/maven2/) and [Pypi](https://pypi.org/).
 Integrating with private, internal artifact stores, mirrors of the above repositories, and alternative artifact stores is possible, but is left as an exercise for the reader.
 
 To begin, we'll interface with Maven to download [Google's Gson library.](https://github.com/google/gson)
@@ -279,7 +280,7 @@ bazel_dep(
 
 Note that `"com.google.code.gson:gson:2.13.2"` is a string of the form `"< Maven groupId > : < Maven artifactId >: < Maven version >"`.
 In this declaration, we can see that we're telling the `maven.install` rule that we'd like to use a target named `"//:maven_install.json"` as a lock file.
-Let's create an empty file for Maven to write these results too, and a top level BUILD file to declare that target:
+Let's create an empty file for Maven to write these results to, and a top-level BUILD file to declare that target:
 
 ```sh
 touch maven_install.json
@@ -302,9 +303,9 @@ filegroup(
 ```
 
 Now that all of the pieces are in place, let's download Gson and its transitive dependencies.
-To do this we'll run a target that's defined in `rules_jvm_external` which we aliased as `maven` in our MODULE file.
-So far, all of our packages have belonged to the `bite-size-bazel` repo so we've been able to ignore identifying in which repository our targets are defined.
-To refer to targets in other repositories, we'll prefix the label with `@< repository name >`- in this case `@maven`.
+To do this we'll run a target that's defined in `rules_jvm_external`, which we aliased as `maven` in our MODULE file.
+So far, all of our packages have belonged to the `bite-size-bazel` repo, so we've been able to ignore identifying in which repository our targets are defined.
+To refer to targets in other repositories, we'll prefix the label with `@< repository name >`- in this case, `@maven`.
 
 ```sh
 $ bazelisk run @maven//:pin
@@ -319,8 +320,8 @@ INFO: Running command line: bazel-bin/external/rules_jvm_external++maven+unpinne
 Successfully pinned resolved artifacts for @maven, ~/bite-sized-bazel/maven_install.json is now up-to-date.
 ```
 
-If we peek into the `maven_install.json` file now, we'll see all of the under-the-hood bookkeeping Bazel has done to make sure build which depend upon `gson` are reproducible.
-These lock files can be very verbose, but provide a known, centralized definition for how dependencies relate to eachother.
+If we peek into the `maven_install.json` file now, we'll see all of the under-the-hood bookkeeping Bazel has done to make sure builds that depend upon `gson` are reproducible.
+These lock files can be very verbose, but they provide a known, centralized definition for how dependencies relate to each other.
 
 For now, we'll install Gson as a dependency into a Java binary by creating a new target in the `greeter` package:
 
@@ -418,7 +419,7 @@ dot -Tpng < visualizations/src/java_json_dependencies_unfactored.gv > visualizat
 
 Which produces:
 
-![An extremely zoomed out dependency graph which shows all of the dependencies which implement the tooling in the maven toolchain](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/java_json_dependencies_unfactored.png)
+![An extremely zoomed out dependency graph which shows all of the dependencies that implement the tooling in the maven toolchain](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/java_json_dependencies_unfactored.png)
 
 Why does this look so different than before?
 Well, we've added a dependency from another repository `@maven` and Bazel is faithfully following the dependency chain used to implement `rules_jvm_external`.
@@ -514,7 +515,7 @@ use_repo(pip, "pypi")
 ```
 
 Unfortunately, as of writing, Python `3.13.x` has not hit a state of adoption where artifacts may be easily installed and compatible at that version.
-As you can see above, we've downgraded to `3.11` for easier adoption- which is also reflected in `.python-version`:
+As you can see above, we've downgraded to `3.11` for easier adoption, which is also reflected in `.python-version`:
 
 ```sh
 3.11.9
@@ -657,7 +658,7 @@ dot -Tpng < visualizations/src/python_json_dependencies_unfactored.gv > visualiz
 
 Which produces:
 
-![An extremely zoomed out dependency graph which shows all of the dependencies which implement the tooling in the pypi toolchain](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/python_json_dependencies_unfactored.png)
+![An extremely zoomed out dependency graph which shows all of the dependencies that implement the tooling in the pypi toolchain](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/python_json_dependencies_unfactored.png)
 
 This is unsurprising, as Python requires a lot of functionality to implement a tool chain that we can use.
 Let's see what it looks like with tooling removed:
@@ -669,17 +670,17 @@ dot -Tpng < visualizations/src/python_json_dependencies_no_tools_unfactored.gv >
 
 Which produces:
 
-![An dependency graph highlighting our dependency on json-lineage](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/python_json_dependencies_no_tools_unfactored.png)
+![A dependency graph highlighting our dependency on json-lineage](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/python_json_dependencies_no_tools_unfactored.png)
 
 This also shows a dependency on `json-lineage`.
-Take a moment and think to yourself "Would I expect to see this dependency in the graph if it isn't imported in my Python project?"
+Take a moment and think to yourself, "Would I expect to see this dependency in the graph if it isn't imported in my Python project?"
 
 On the one hand, it is declared as a dependency in a BUILD file.
-On the other, there is nothing in the source code which loads the dependency at run time.
-Ultimately, Bazel provides a declarative language for establishing dependencies between artifacts and its tools faithfully record the information they are provided.
-As we've seen in previous lessons, failing to provide the targets declared as dependencies will result in build time failures.
-Failing to declare dependencies on classes, packages, and libraries used in source code will lead to compilation or interpretation time failures- depending on the language's runtime.
-In time we'll learn about tools and techniques that verify these dependencies to help prevent mistakes.
+On the other hand, there is nothing in the source code that loads the dependency at run time.
+Ultimately, Bazel provides a declarative language for establishing dependencies between artifacts, and its tools faithfully record the information they are provided.
+As we've seen in previous lessons, failing to provide the targets declared as dependencies will result in build-time failures.
+Failing to declare dependencies on classes, packages, and libraries used in source code will lead to compilation or interpretation time failures, depending on the language's runtime.
+In time, we'll learn about tools and techniques that verify these dependencies to help prevent mistakes.
 Until then, we'll keep a careful eye on the dependencies we declare in BUILD files and in our code.
 
 ## Zooming Out
