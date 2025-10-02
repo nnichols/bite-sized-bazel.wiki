@@ -4,10 +4,12 @@ This wiki contains bite-by-bite lessons to help understand the Bazel build syste
 The lessons build upon each other incrementally, and [develop the repository](https://github.com/nnichols/bite-sized-bazel) to which this wiki is attached.
 
 - [Lesson 1: Installing Bazel](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-1:-Installing-Bazel)
-  - Installs Bazel on your machine and sets up the repository as a Bazel project
+  - Installs Bazel on your machine and sets up the repository as a Bazel project.
 - [Lesson 2: Creating Packages](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-2:-Creating-Packages)
-  - Creates a few basic packages, links them together, and explores the dependency graph
+  - Creates a few basic packages, links them together, and explores the dependency graph.
 - [Lesson 3: Building Artifacts](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-3:-Building-Artifacts)
   - Installs Java and Python, and builds executable binaries with both languages.
 - [Lesson 4: Dependency Management](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-4:-Dependency-Management)
-  - Develops internally usable Java and Python libraries, and downloads external artifacts from Maven Central and PyPI 
+  - Develops internally usable Java and Python libraries, and downloads external artifacts from Maven Central and PyPI. 
+- [Lesson 5: Executing Tests](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-5:-Executing-Tests)
+  - Writes and runs unit tests for both Java and Python code.
