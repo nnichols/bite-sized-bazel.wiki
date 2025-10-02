@@ -422,8 +422,90 @@ Since our tests are built on top of jUnit, the resulting XML contains a bit more
     <testcase name='concatArraySeveralEntriesTest' classname='libraries.stdlib.StringsTest' time='0.0' />
     <system-out />
     <system-err /></testsuite></testsuites>
-
 ```
+
+## Zooming Out
+
+In the above lesson, we saw that the `test` command can be used to execute tests the same way `run` was used to execute the binaries we built.
+So, how do we know what targets can be executed with `test`?
+When we encounter questions like that, we'll use Bazel's introspection tool: `query`.
+The query command supports a function to filter for tests:
+
+```sh
+$ bazelisk query "tests(//...)"
+//:python_requirements.test
+//libraries/stdlib/java:strings_test
+//libraries/stdlib/python:strings_test
+```
+
+We can see the two test targets we built, as well as a `//:python_requirements.test` target that entered the graph during the last lesson.
+Now that we have experience running the test command, let's try testing `//:python_requirements.test`.
+
+```sh
+$ bazelisk test //:python_requirements.test
+INFO: Analyzed target //:python_requirements.test (15 packages loaded, 1243 targets configured).
+INFO: Found 1 test target...
+Target //:python_requirements.test up-to-date:
+  bazel-bin/python_requirements.test
+INFO: Elapsed time: 4.775s, Critical Path: 4.01s
+INFO: 6 processes: 4 internal, 2 local.
+INFO: Build completed successfully, 6 total actions
+//:python_requirements.test                                              PASSED in 3.5s
+
+Executed 1 out of 1 test: 1 test passes.
+```
+
+If we check the test logs, we'll see that it echoes out the content of our Python lock file.
+Many rulesets and toolchains embed targets like these as a mechanism to sanity check their own functionality.
+Bazel does not give these targets special treatment, nor does it hide them from us- it faithfully records and reports them the same way it would record and report results for our own tests.
+
+To end, let's see how our new test targets have changed the dependency tree.
+We'll start with Python:
+
+```sh
+bazelisk query "deps(//libraries/stdlib/python:strings_test)" --output=graph --notool_deps --nograph:factored > visualizations/src/python_test_deps_unfactored.gv
+dot -Tpng < visualizations/src/python_test_deps_unfactored.gv > visualizations/out/python_test_deps_unfactored.png
+```
+
+Which produces:
+
+[![An dependency graph of the python tests we wrote- including their dependency on the library they test](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/python_test_deps_unfactored.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/python_test_deps_unfactored.png)
+
+Most importantly, we see the dependency chain from our tests to the source code they put under test.
+We can see the same on the Java side too:
+
+```sh
+bazelisk query "deps(//libraries/stdlib/java:strings_test)" --output=graph --notool_deps --nograph:factored > visualizations/src/java_test_deps_unfactored.gv
+dot -Tpng < visualizations/src/java_test_deps_unfactored.gv > visualizations/out/java_test_deps_unfactored.png
+```
+
+Which produces:
+
+[![An dependency graph of the Java tests we wrote- including their dependency on the library they test](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/java_test_deps_unfactored.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/java_test_deps_unfactored.png)
+
+Finally, let's look at the overall state of the targets we've defined
+
+```sh
+bazelisk query //... --output=graph --notool_deps --nograph:factored > visualizations/src/unfactored_basic_test_targets.gv
+dot -Tpng < visualizations/src/unfactored_basic_test_targets.gv > visualizations/out/unfactored_basic_test_targets.png
+```
+
+Which produces:
+
+[![The overall graph of our repository- showing new links between the Python and Java tests to the source code they put under test](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/unfactored_basic_test_targets.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/unfactored_basic_test_targets.png)
+
+The three new targets we've authored (`//libraries/stdlib/python:strings_test`, `//libraries/stdlib/java:strings_test`, and `//libraries/stdlib/java:string_test_class`) now appear- and highlight their dependency upon the source code that they put under test.
+We can follow the arrows in the graph to understand where our code is depended upon. 
+This gives us a great, graphical representation of how much of our code could be affected by the changes we make at any given time.
+Additionally, Bazel uses this information to understand the sequencing of what needs to be built in order to fulfill our commands.
+We'll learn more about that, and the incremental steps Bazel takes later.
+
+For now, we know how to write unit tests, run our test suites, and analyze their results using `py_test` and `java_test`.
+Next time, we'll explore several of the rules that Bazel itself provides.
+
+To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v5).
+
+[Previous - Lesson 4: Dependency Management](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-4:-Dependency-Management)
 
 ## Further Reading
 
