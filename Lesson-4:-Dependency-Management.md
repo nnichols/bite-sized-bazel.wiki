@@ -707,6 +707,8 @@ Next time, we'll explore another common Bazel command: `test`.
 To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v4).
 
 [Previous - Lesson 3: Building Artifacts](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-3:-Building-Artifacts)
+|
+[Previous - Lesson 5: Executing Tests](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-5:-Executing-Tests)
 
 ## Further Reading
 
