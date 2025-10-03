@@ -344,7 +344,7 @@ dot -Tpng < visualizations/src/basic_build_unfactored.gv > visualizations/out/ba
 
 Which renders as:
 
-![A graph relationship showing a dependency from the collector package to the hello world and hello world inner world packages. There are now two new targets to represent the Python and Java greeters, which are connected to nothing](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/basic_build_unfactored.png)
+[![A graph relationship showing a dependency from the collector package to the hello world and hello world inner world packages. There are now two new targets to represent the Python and Java greeters, which are connected to nothing](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/basic_build_unfactored.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/basic_build_unfactored.png)
 
 Since neither `//greeter:java` nor `//greeter:python` depend on or are depended on by any other targets, they aren't connected to other targets.
 This means they can and will build in total isolation of each other.
