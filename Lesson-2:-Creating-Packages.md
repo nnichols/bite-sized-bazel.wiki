@@ -231,7 +231,7 @@ bazelisk query '//...' --output graph > visualizations/src/filegroup_deps.gv
 dot -Tpng < visualizations/src/filegroup_deps.gv  > visualizations/out/filegroup_deps.png
 ```
 
-![A graph relationship showing a dependency from the collector package to our other packages](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/filegroup_deps.png)
+[![A graph relationship showing a dependency from the collector package to our other packages](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/filegroup_deps.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/filegroup_deps.png)
 
 We can see the directional relationship from `//collector:demo` to `"//hello_world:demo"` and `"//hello_world/inner_world:documentation"`.
 However, the default output has grouped our. two direct dependencies together to save some space.
@@ -242,7 +242,7 @@ bazelisk query '//...' --output graph --nograph:factored > visualizations/src/fi
 dot -Tpng < visualizations/src/filegroup_deps_unfactored.gv  > visualizations/out/filegroup_deps_unfactored.png
 ```
 
-![A graph relationship showing a dependency from the collector package to our other packages with different formatting](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/filegroup_deps_unfactored.png)
+[![A graph relationship showing a dependency from the collector package to our other packages with different formatting](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/filegroup_deps_unfactored.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/filegroup_deps_unfactored.png)
 
 This relationship graph is a core feature of Bazel.
 Bazel can use this graph to understand the order in which it needs to work build dependencies, and when it can re-use information from earlier executions.
