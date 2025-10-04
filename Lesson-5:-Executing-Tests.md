@@ -2,11 +2,11 @@
 
 At this stage, we've built a few libraries and used them as dependencies across packages.
 The confidence that our code works has only been grounded in actually running it so far, so let's write some tests.
-We'll start with writing some tests for our Python string library.
+We'll start by writing some tests for our Python string library.
 
 ## Python Testing
 
-Python ships with it's own unit testing functionality, which we'll leverage to test our string library.
+Python ships with its own unit testing functionality, which we'll leverage to test our string library.
 Let's create a file to house our tests now:
 
 ```sh
@@ -15,7 +15,7 @@ touch libraries/stdlib/python/strings_test.py
 
 Depending on the programming languages you've used in the past, it may either seem natural or bizarre to group production code and test code side-by-side.
 Remember, Bazel gives us the power to choose a file organization scheme that best fits our needs.
-The BUILD files we author, and the targets they contain, give us the power to cherry pick the files we want and to develop the organization conventions we want to use.
+The BUILD files we author, and the targets they contain, give us the power to cherry-pick the files we want and to develop the organization conventions we want to use.
 
 Now that we have a test file, we'll use the `unittest` library to test the `concatArray` method:
 
@@ -74,7 +74,7 @@ This above updates the BUILD to load the `py_test` target.
 We then use that rule to define a target `strings_test`, which depends upon the `concatArray` method we authored in the `:strings` target in the same package, and the test source code is located in our `strings_test.py` file.
 Additionally, we can see a new parameter `size`.
 
-Bazel uses the `size` parameter with testing targets to understand what timeout thresholds should be set for testable targets, and to help predict how much CPU/RAM will need to be reserved to execute those tests.
+Bazel uses the `size` parameter with testing targets to determine the appropriate timeout thresholds for testable targets and to help predict the amount of CPU and RAM required to execute those tests.
 This parameter, and a few others, are part of a collection of attributes common to all [targets used to define tests.](https://bazel.build/reference/be/common-definitions#common-attributes-tests)
 
 Additionally, this is our first time seeing `:strings` as a pattern used to refer to a specific label.
@@ -240,7 +240,7 @@ Before continuing, be sure to fix the tests back to their original state.
 
 Unlike Python, Java does not ship with its own unit testing classes baked in.
 Since Bazel's testing uses jUnit as a common format for communication, we'll follow that convention.
-In your own uses of Bazel, feel free to pick the testing library that best works for you.
+In your own uses of Bazel, you can pick the testing library that works best for you.
 To begin, we need to update the call to `maven.install` in our `MODULE.bazel` file to declare a dependency on the jUnit library:
 
 ```python
@@ -284,7 +284,7 @@ Successfully pinned resolved artifacts for @maven, ~/bite-sized-bazel/maven_inst
 However, you may notice that the lock file has not changed.
 Take a moment to ask yourself, "Under what conditions would I expect a lock file to remain unchanged while installing a dependency?"
 
-Bazel pinned all of the transitive dependencies of Google's Gson during our last lesson, and we can that junit was one of those dependencies across `maven_install.json` in blocks like these:
+Bazel pinned all of the transitive dependencies of Google's Gson during our last lesson, and we can see that jUnit was one of those dependencies across `maven_install.json` in blocks like these:
 
 ```json
 "com.google.guava:guava-testlib": [
@@ -299,13 +299,13 @@ Bazel pinned all of the transitive dependencies of Google's Gson during our last
 
 Since we declared a dependency on the same version of jUnit as Gson, there's no further work to do.
 
-Now that we have jUnit available, let's write a `StringsTest` class to test the `concartArray` method we wrote in Java:
+Now that we have jUnit available, let's write a `StringsTest` class to test the `concatArray` method we wrote in Java:
 
 ```sh
 touch libraries/stdlib/java/StringsTest.java
 ```
 
-And write it similar assertions to those we wrote in Python:
+And write similar assertions to those we wrote in Python:
 
 ```java
 package libraries.stdlib;
@@ -498,7 +498,7 @@ The three new targets we've authored (`//libraries/stdlib/python:strings_test`, 
 We can follow the arrows in the graph to understand where our code is depended upon. 
 This gives us a great, graphical representation of how much of our code could be affected by the changes we make at any given time.
 Additionally, Bazel uses this information to understand the sequencing of what needs to be built in order to fulfill our commands.
-We'll learn more about that, and the incremental steps Bazel takes later.
+We'll learn more about that and the incremental steps Bazel takes later.
 
 For now, we know how to write unit tests, run our test suites, and analyze their results using `py_test` and `java_test`.
 Next time, we'll explore several of the rules that Bazel itself provides.
