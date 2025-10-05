@@ -41,6 +41,7 @@ touch hello_world/BUILD
 
 Let's edit our BUILD file to define a single target.
 To begin, we'll use a built-in **rule** which creates a target that groups files together.
+BUILD files are written in a language called Starlark, which is a dialect of Python that Bazel uses for configuration.
 
 ```python
 """
@@ -161,7 +162,7 @@ Because `hello_world/inner_world` has its own BUILD file, it does not belong to 
 This gives us fine-grained control over packages and all of the functionality they bundle together.
 Ultimately, this gives us control over the dependency relationships between the packages and targets we define.
 
-## The Dependency Graph
+## The Target Graph
 
 To understand Bazel's dependency management, let's create a third package.
 This package will declare a dependency on the two targets we've defined above.
@@ -246,7 +247,7 @@ dot -Tpng < visualizations/src/filegroup_deps_unfactored.gv  > visualizations/ou
 
 This relationship graph is a core feature of Bazel.
 Bazel can use this graph to understand the order in which it needs to work build dependencies, and when it can re-use information from earlier executions.
-We'll learn more about that later, but these queries and visualization tools will be useful as our dependency graph grows more and more complex.
+We'll learn more about that later, but these queries and visualization tools will be useful as our target graph grows more and more complex.
 
 To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v2).
 

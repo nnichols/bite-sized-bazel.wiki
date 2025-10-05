@@ -469,7 +469,7 @@ dot -Tpng < visualizations/src/python_test_deps_unfactored.gv > visualizations/o
 
 Which produces:
 
-[![An dependency graph of the python tests we wrote- including their dependency on the library they test](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/python_test_deps_unfactored.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/python_test_deps_unfactored.png)
+[![An target graph of the python tests we wrote- including their dependency on the library they test](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/python_test_deps_unfactored.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/python_test_deps_unfactored.png)
 
 Most importantly, we see the dependency chain from our tests to the source code they put under test.
 We can see the same on the Java side too:
@@ -481,7 +481,7 @@ dot -Tpng < visualizations/src/java_test_deps_unfactored.gv > visualizations/out
 
 Which produces:
 
-[![An dependency graph of the Java tests we wrote- including their dependency on the library they test](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/java_test_deps_unfactored.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/java_test_deps_unfactored.png)
+[![An target graph of the Java tests we wrote- including their dependency on the library they test](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/java_test_deps_unfactored.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/java_test_deps_unfactored.png)
 
 Finally, let's look at the overall state of the targets we've defined
 

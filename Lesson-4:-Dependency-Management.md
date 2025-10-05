@@ -419,7 +419,7 @@ dot -Tpng < visualizations/src/java_json_dependencies_unfactored.gv > visualizat
 
 Which produces:
 
-![An extremely zoomed out dependency graph which shows all of the dependencies that implement the tooling in the maven toolchain](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/java_json_dependencies_unfactored.png)
+![An extremely zoomed out target graph which shows all of the dependencies that implement the tooling in the maven toolchain](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/java_json_dependencies_unfactored.png)
 
 Why does this look so different than before?
 Well, we've added a dependency from another repository `@maven` and Bazel is faithfully following the dependency chain used to implement `rules_jvm_external`.
@@ -431,7 +431,7 @@ bazelisk query "deps(//greeter:java_json)" --output=graph --notool_deps > visual
 dot -Tpng < visualizations/src/java_json_dependencies_no_tools_unfactored.gv > visualizations/out/java_json_dependencies_no_tools_unfactored.png
 ```
 
-![An dependency graph highlighting our dependency on Google Gson and its transitive dependencies](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/java_json_dependencies_no_tools_unfactored.png)
+![An target graph highlighting our dependency on Google Gson and its transitive dependencies](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/java_json_dependencies_no_tools_unfactored.png)
 
 This graph shows our dependency on Google Gson, as well as the runtime requirements that go into an executable binary with dependencies.
 Our artifacts now contain a lot more information and nuance, and Bazel is reflecting that fact back to us.
@@ -649,7 +649,7 @@ INFO: Running command line: bazel-bin/greeter/python_json <args omitted>
 {"greeting": "Hello, Nick"}
 ```
 
-We can now see the full dependency graph of our target, including tool dependencies:
+We can now see the full target graph of our target, including tool dependencies:
 
 ```sh
 bazelisk query "deps(//greeter:python_json)" --output=graph --nograph:factored > visualizations/src/python_json_dependencies_unfactored.gv
@@ -658,7 +658,7 @@ dot -Tpng < visualizations/src/python_json_dependencies_unfactored.gv > visualiz
 
 Which produces:
 
-![An extremely zoomed out dependency graph which shows all of the dependencies that implement the tooling in the pypi toolchain](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/python_json_dependencies_unfactored.png)
+![An extremely zoomed out target graph which shows all of the dependencies that implement the tooling in the pypi toolchain](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/python_json_dependencies_unfactored.png)
 
 This is unsurprising, as Python requires a lot of functionality to implement a tool chain that we can use.
 Let's see what it looks like with tooling removed:
@@ -670,7 +670,7 @@ dot -Tpng < visualizations/src/python_json_dependencies_no_tools_unfactored.gv >
 
 Which produces:
 
-![A dependency graph highlighting our dependency on json-lineage](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/python_json_dependencies_no_tools_unfactored.png)
+![A target graph highlighting our dependency on json-lineage](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/python_json_dependencies_no_tools_unfactored.png)
 
 This also shows a dependency on `json-lineage`.
 Take a moment and think to yourself, "Would I expect to see this dependency in the graph if it isn't imported in my Python project?"
@@ -685,7 +685,7 @@ Until then, we'll keep a careful eye on the dependencies we declare in BUILD fil
 
 ## Zooming Out
 
-Now that we've built a few libraries, let's see what our repository's dependency graph looks like:
+Now that we've built a few libraries, let's see what our repository's target graph looks like:
 
 ```sh
 bazelisk query //... --output=graph --nograph:factored > visualizations/src/external_dependencies_unfactored.gv
@@ -694,7 +694,7 @@ dot -Tpng < visualizations/src/external_dependencies_unfactored.gv > visualizati
 
 Which produces:
 
-![An dependency graph of our project- displaying relationships between greeter targets and our libraries](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/external_dependencies_unfactored.png)
+![An target graph of our project- displaying relationships between greeter targets and our libraries](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v4/visualizations/out/external_dependencies_unfactored.png)
 
 We can now see that our `python` and `python_json` targets depend upon the Python standard library we've developing- and a similar picture for Java.
 We now also have nodes that show the relationships in our lock files.

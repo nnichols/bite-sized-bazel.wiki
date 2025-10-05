@@ -167,8 +167,8 @@ $ jenv doctor
 ## Declaring Dependencies
 
 Our previous builds used the `filegroup` rule which is a part of Bazel itself.
-To compile code into executable binaries, we'll need to declare dependencies on the rules for our programming languages.
-We do this by updating our `MODULE.bazel` file:
+To compile code into executable binaries, we'll need to declare dependencies on the rules for our two programming languages.
+We can install the toolchains for Java and Python by updating our `MODULE.bazel` file:
 
 ```python
 """
@@ -196,7 +196,7 @@ bazel_dep(
 )
 ```
 
-Both of these are provided by Bazel as an organization, so the installation is straightforward.
+Both of these external repositories are provided by Bazel as an organization, so the installation is straightforward.
 Now that we've declared our dependencies, let's install them locally:
 
 ```sh
