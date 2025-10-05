@@ -10,6 +10,6 @@ The lessons build upon each other incrementally, and [develop the repository](ht
 - [Lesson 3: Building Artifacts](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-3:-Building-Artifacts)
   - Installs Java and Python, and builds executable binaries with both languages.
 - [Lesson 4: Dependency Management](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-4:-Dependency-Management)
-  - Develops internally usable Java and Python libraries, and downloads external artifacts from Maven Central and PyPI. 
+  - Develops internally usable Java and Python libraries, and downloads external artifacts from Maven Central and PyPI.
 - [Lesson 5: Executing Tests](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-5:-Executing-Tests)
   - Writes and runs unit tests for both Java and Python code.

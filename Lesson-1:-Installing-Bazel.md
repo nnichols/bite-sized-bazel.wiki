@@ -1,4 +1,4 @@
-# Getting Started 
+# Getting Started
 
 ## Creating A Repository
 

@@ -192,7 +192,7 @@ INFO: Elapsed time: 0.136s, Critical Path: 0.05s
 INFO: 2 processes: 1 internal, 1 worker.
 INFO: Build completed successfully, 2 total actions
 
-$ bazel-bin/greeter/java Bazel CLI  
+$ bazel-bin/greeter/java Bazel CLI
 Hello, BazelCLI
 ```
 
@@ -204,7 +204,7 @@ To keep our builds reproducible, Bazel will generate lock files for both the fir
 
 The implementation of these rules, declaration of dependencies, as well as the encoding of the lock file, are reflections of the languages and ecosystems they interact with.
 While working with external artifacts, artifact stores (like Pypi and Maven Central), and functionality outside of the code we write, there is a real possibility that our requests to Bazel can fail.
-For example, while downloading artifacts from a remote repository, our connection could be lost or blocked. 
+For example, while downloading artifacts from a remote repository, our connection could be lost or blocked.
 In these cases, the underlying implementation of the Bazel rule will throw an exception, which is surfaced back to the user.
 In these cases, Bazel will act as a messenger and faithfully record and report the problem surfaced by the external software.
 
@@ -648,7 +648,7 @@ INFO: Build completed successfully, 6 total actions
 INFO: Running command line: bazel-bin/greeter/python_json <args omitted>
 {"greeting": "Hello, Nick"}
 ```
- 
+
 We can now see the full dependency graph of our target, including tool dependencies:
 
 ```sh

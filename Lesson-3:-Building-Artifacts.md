@@ -129,7 +129,7 @@ Now that we have some experience with the build command, let's build something w
 
 ## Installing Languages
 
-One of Bazel's strengths is the ability to manage code, execute tests, and build artifacts written in multiple programming languages with a single tool. 
+One of Bazel's strengths is the ability to manage code, execute tests, and build artifacts written in multiple programming languages with a single tool.
 For this tutorial, we'll build two programs that can greet us in their own language.
 In this example, we'll be using both Python and Java.
 
@@ -326,7 +326,7 @@ Let's try running them!
 $ bazel-bin/greeter/python
 Hello from Python!
 
-$ bazel-bin/greeter/java  
+$ bazel-bin/greeter/java
 Hello from Java!
 
 # Alternatively

@@ -111,7 +111,7 @@ In [Lesson 1](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-1:-Instal
 Let's open it up, and find the tests results from our Python suite:
 
 ```sh
-$ ls bazel-testlogs/libraries/stdlib/python/strings_test 
+$ ls bazel-testlogs/libraries/stdlib/python/strings_test
 test.cache_status     test.log              test.outputs          test.outputs_manifest test.raw_splitlogs    test.xml
 ```
 
@@ -269,7 +269,7 @@ maven.install(
 Then we'll need to rebuild the lock file used to manage dependencies:
 
 ```sh
-$ REPIN=1 bazelisk run @maven//:pin                                          
+$ REPIN=1 bazelisk run @maven//:pin
 INFO: Analyzed target @@rules_jvm_external++maven+maven//:pin (3 packages loaded, 7 targets configured).
 INFO: Found 1 target...
 Target @@rules_jvm_external++maven+unpinned_maven//:pin up-to-date:
@@ -495,7 +495,7 @@ Which produces:
 [![The overall graph of our repository- showing new links between the Python and Java tests to the source code they put under test](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/unfactored_basic_test_targets.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/unfactored_basic_test_targets.png)
 
 The three new targets we've authored (`//libraries/stdlib/python:strings_test`, `//libraries/stdlib/java:strings_test`, and `//libraries/stdlib/java:string_test_class`) now appear- and highlight their dependency upon the source code that they put under test.
-We can follow the arrows in the graph to understand where our code is depended upon. 
+We can follow the arrows in the graph to understand where our code is depended upon.
 This gives us a great, graphical representation of how much of our code could be affected by the changes we make at any given time.
 Additionally, Bazel uses this information to understand the sequencing of what needs to be built in order to fulfill our commands.
 We'll learn more about that and the incremental steps Bazel takes later.
