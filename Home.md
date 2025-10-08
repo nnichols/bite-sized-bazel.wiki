@@ -15,6 +15,8 @@ The lessons build upon each other incrementally, and [develop the repository](ht
   - Develops internally usable Java and Python libraries, and downloads external artifacts from Maven Central and PyPI.
 - [Lesson 5: Executing Tests](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-5:-Executing-Tests)
   - Writes and runs unit tests for both Java and Python code.
+- [Lesson 6: General Rules](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-6:-General-Rules)
+  - Explores the built-in general rules provided by Bazel.
 
 ## Additional Resources
 

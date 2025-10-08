@@ -506,6 +506,8 @@ Next time, we'll explore several of the rules that Bazel itself provides.
 To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v5).
 
 [Previous - Lesson 4: Dependency Management](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-4:-Dependency-Management)
+|
+[Next - Lesson 6: General Rules](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-6:-General-Rules)
 
 ## Further Reading
 
