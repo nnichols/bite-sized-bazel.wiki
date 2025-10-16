@@ -17,7 +17,10 @@ The lessons build upon each other incrementally, and [develop the repository](ht
   - Writes and runs unit tests for both Java and Python code.
 - [Lesson 6: General Rules](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-6:-General-Rules)
   - Explores the built-in general rules provided by Bazel.
+- [Lesson 7: Authoring Rules](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-7:-Authoring-Rules)
+  - Extends Bazel by writing custom rules in Starlark.
 
 ## Additional Resources
 
+- [Further Reading](https://github.com/nnichols/bite-sized-bazel/wiki/Further-Reading)
 - [Glossary](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary)

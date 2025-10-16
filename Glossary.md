@@ -46,6 +46,13 @@ If a directory contains both a file named `BUILD` and `BUILD.bazel`, Bazel will 
 
 First Encountered: [Lesson 2: Creating Packages](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-2:-Creating-Packages)
 
+## .bzl File
+
+`.bzl` files are used to define rules, constants, and macros in Starlark.
+Build files, as well as other `.bzl` files, can `load()` symbols defined in `.bzl` files to use them in their own definitions.
+
+First Encountered: [Lesson 6: General Rules](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-6:-General-Rules)
+
 ## Command
 
 Commands are the command-line interface to Bazel.
@@ -99,6 +106,12 @@ External dependencies can be downloaded from remote source, or defined in other 
 
 A target dependency is a relationship between two targets where one target depends upon another target.
 The chain of all target dependencies in a repository is called the target graph.
+
+## Depset
+
+A depset is a specialized data structure in starlark that collects information about transitive dependencies.
+
+First Encountered: [Lesson 7: Authoring Rules](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-7:-Authoring-Rules)
 
 ## Graphs
 
@@ -162,6 +175,29 @@ They can be downloaded from remote sources, or defined in other repositories on 
 External repositories are defined in the `MODULE.bazel` file of the current repository.
 
 First Encountered: [Lesson 3: Building Artifacts](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-3:-Building-Artifacts)
+
+## Provider
+
+A provider describes a unit of information passed between rule targets through dependency relationships.
+
+First Encountered: [Lesson 7: Authoring Rules](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-7:-Authoring-Rules)
+
+### Provider Instance
+
+A provider instance is the actual object holding specific data in a rule target.
+
+## Rule
+
+Rules are sets of attributes tied to actions that produce output artifacts from input artifacts.
+The produced artifacts can also carry annotations for future dependencies.
+Rules are the primary mechanism for extending Bazel, and can be either built-in rules provided by Bazel, or custom rules defined by users in Starlark.
+
+First Encountered: [Lesson 6: General Rules](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-6:-General-Rules)
+
+### Rule Target
+
+A rule target is a target that is an instance of a rule.
+It is defined in a BUILD file using a rule, and produces one or more output artifacts.
 
 ## Starlark
 

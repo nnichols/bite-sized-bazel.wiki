@@ -491,6 +491,8 @@ The default rules we've explored in this lesson are foundational building blocks
 To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v6).
 
 [Previous - Lesson 5: Executing Tests](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-5:-Executing-Tests)
+|
+[Next - Lesson 7: Authoring Rules](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-7:-Authoring-Rules)
 
 ## Further Reading
 
