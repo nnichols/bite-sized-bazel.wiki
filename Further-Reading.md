@@ -27,16 +27,16 @@
 
 ## Graphviz
 
-- [graphviz](https://graphviz.org/)
+- [graphviz Repository](https://graphviz.org/)
 
 ## Java Ecosystem
 
-- [jEnv](https://github.com/jenv/jenv)
+- [jEnv Repository](https://github.com/jenv/jenv)
 - [Google Gson](https://github.com/google/gson)
 - [jUnit Unit Testing](https://junit.org/junit4/)
 
 ## Python Ecosystem
 
-- [pyenv](https://github.com/pyenv/pyenv)
-- [json-lineage](https://github.com/Salaah01/json-lineage)
+- [pyenv Repository](https://github.com/pyenv/pyenv)
+- [json-lineage Repository](https://github.com/Salaah01/json-lineage)
 - [Python Unit Testing](https://docs.python.org/3/library/unittest.html)
