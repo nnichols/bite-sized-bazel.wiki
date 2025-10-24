@@ -13,6 +13,12 @@
 - [General Function Reference](https://bazel.build/reference/be/functions)
 - [Bazel Action API Overview](https://bazel.build/rules/lib/builtins/actions)
 
+### Developer Tooling
+
+- [buildifier README](https://github.com/bazelbuild/buildtools/blob/main/buildifier/README.md)
+- [buildifier Warnings](https://github.com/bazelbuild/buildtools/blob/main/WARNINGS.md)
+- [buildozer README](https://github.com/bazelbuild/buildtools/blob/main/buildozer/README.md)
+
 ### Language Guides
 
 - [The Starlark Language](https://bazel.build/rules/language)
@@ -40,3 +46,4 @@
 - [pyenv Repository](https://github.com/pyenv/pyenv)
 - [json-lineage Repository](https://github.com/Salaah01/json-lineage)
 - [Python Unit Testing](https://docs.python.org/3/library/unittest.html)
+- [PEP 8 Style Guide](https://peps.python.org/pep-0008/)

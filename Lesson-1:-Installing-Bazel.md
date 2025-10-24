@@ -29,7 +29,7 @@ We recommend installing and using Bazel with [Bazelisk](https://github.com/bazel
 Bazelisk is a launcher for Bazel that selects the appropriate version of the tool from repository-level configuration.
 
 While our instructions will generally use the `bazelisk` command from the CLI, almost every use can be replaced with `bazel` with the same result.
-Once you have everything installed, , you can verify the installation by running:
+Once you have everything installed, you can verify the installation by running:
 
 ```sh
 $ bazelisk version

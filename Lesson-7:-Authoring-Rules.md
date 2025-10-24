@@ -999,7 +999,7 @@ dot -Tpng < visualizations/src/custom_rules_graph_unfactored.gv > visualizations
 
 Which generates:
 
-[![The overall graph of our repository- showing the new nodes for out rule targets](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/custom_rules_graph_unfactored.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/custom_rules_graph_unfactored.png)
+[![The overall graph of our repository- showing the new nodes for our rule targets](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/custom_rules_graph_unfactored.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/custom_rules_graph_unfactored.png)
 
 Most of the new nodes don't have any dependencies, since our rules are mostly independent of each other.
 However, we can see that our `//rules:twenty_four` target has a direct dependency on `//rules:six`, which transitively depends on `//rules:two` and `//rules:three`.
@@ -1008,6 +1008,8 @@ As we write more complex rules and compose more interesting functionality, we'll
 To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v7).
 
 [Previous - Lesson 6: General Rules](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-6:-General-Rules)
+|
+[Next - Lesson 8: Build Tools](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-8:-Build-Tools)
 
 ## Further Reading
 
