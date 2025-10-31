@@ -379,6 +379,8 @@ The most notable change is the dependency tree stemming out of `rules:one` and l
 To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v8).
 
 [Previous - Lesson 7: Authoring Rules](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-7:-Authoring-Rules)
+|
+[Next - Lesson 9: Symbolic Macros](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-9:-Symbolic-Macros)
 
 ## Further Reading
 
