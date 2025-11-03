@@ -176,24 +176,24 @@ External repositories are defined in the `MODULE.bazel` file of the current repo
 
 First Encountered: [Lesson 3: Building Artifacts](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-3:-Building-Artifacts)
 
-### Phases
+## Phases
 
 Bazel separates the commands it receives into three distinct phases: `Loading`, `Analysis`, and `Execution`.
 The phases determine when `BUILD` files, rules, macros, and their affects on the system are realized, read, and expanded:
 
-#### Loading Phase
+### Loading Phase
 
 The first phase of a build is where Bazel executes `BUILD` files to understand package structures and contents.
 Macros, and certain functions, like `glob()`, are evaluated in this phase.
 This phase does not stand alone, and runs interleaved with the second phase of the build,  `analysis`, to build up a target graph.
 
-#### Analysis Phase
+### Analysis Phase
 
 The second phase processes the target graph specified in `BUILD` files to produce an in-memory action graph.
 The action graph determines the order of actions to run during the execution phase.
 This is the phase in which rule implementations are evaluated.
 
-#### Execution Phase
+### Execution Phase
 
 The third phase executes the actions in the action graph created during the analysis phase.
 These actions invoke executables (compilers, scripts) to read and write artifacts.
