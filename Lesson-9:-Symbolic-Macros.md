@@ -141,7 +141,7 @@ Bazel's philosophy prefers solutions with the following properties in this order
 
 Ultimately, users should always be able to run `bazel build //...` and `bazel test //...` without any previous invocations or local state present, without needing multiple invocations or manual intervention.
 
-## Symbolic Macros
+## Symbolic Macros for Rules
 
 To simplify the `genrule`, we'll write a macro.
 Macros, like rules, are defined in `.bzl` files:
@@ -539,6 +539,8 @@ Additionally, we can continue to write queries targeting specific areas of the g
 To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v9).
 
 [Previous - Lesson 8: Build Tools](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-8:-Build-Tools)
+|
+[Next - Lesson 10: Toolchains](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-10:-Toolchains)
 
 ## Further Reading
 
