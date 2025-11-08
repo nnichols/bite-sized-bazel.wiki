@@ -9,8 +9,8 @@ For this lesson, we'll take inspiration from [Tim Jäger's _Integrating Babashka
 
 ## Babashka
 
-Babashka is a command line tool to execute [Clojure](https://clojure.org/) programs as scripts.
-These scripts run in a special interpreter that packages a few common libraries as first class dependencies.
+Babashka is a command-line tool to execute [Clojure](https://clojure.org/) programs as scripts.
+These scripts run in a special interpreter that packages a few common libraries as first-class dependencies.
 The tool can be installed through a variety of package managers, but today, we'll be installing it as a dependency of the repository instead of a dependency of the machine building the repository.
 
 ## HTTP Dependencies
@@ -36,20 +36,20 @@ http_archive(
 ```
 
 The `http_archive` rule we're declaring is a repo rule: meaning it is used to define new repositories.
-For example, we when installed `rules_java`, we saw that we could query an interact with targets whose labels began with `@rules_java//`.
+For example, when we installed `rules_java`, we saw that we could query and interact with targets whose labels began with `@rules_java//`.
 The `http_archive` call above is defining the contents of `@babashka_osx//` through the `name` attribute.
 
 The other attributes are:
 
 - `url`: The actual URL of the content we're trying to install.
-  In this case, the content is compressed in a tarball which contains a single file `bb`
+  In this case, the content is compressed in a tarball, which contains a single file `bb`
 - `type`: The type of archive or compression we're installing.
   This attribute is optional, but makes the compression type more explicit for future work.
 - `sha256`: The SHA256 checksum for the content at the URL.
   This is optional, but should always be included.
   Bazel will intentionally fail builds if the checksum values are ever mismatched with the real content.
-  This prevents both accidental corruption caused by the installation, and is a helpful tool to prevent supply-chain hijacking attacks.
-- `build_file_content`: As perviously stated, babashka is not a Bazel repository.
+  This prevents both accidental corruption caused by the installation and is a helpful tool to prevent supply-chain hijacking attacks.
+- `build_file_content`: As previously stated, babashka is not a Bazel repository.
   To make the contents of the repository visible to Bazel, we need a `BUILD` file present.
   This allows us to inline an `exports_files` call, like we saw in [Lesson 6](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-6:-General-Rules), to surface the `bb` executable to consumers.
 
@@ -118,10 +118,10 @@ bb_genrule = rule(
 )
 ```
 
-In the above, we'll notice that we're passing a private `_bb` attribute which is earmarked as `executable`.
+In the above, we'll notice that we're passing a private `_bb` attribute, which is earmarked as `executable`.
 The attribute points to the executable file we just installed as a dependency.
-The action the build we perform calls the executable by referencing its path, since it will be located relative to the execution root, and will give the script a command line argument.
-The command line argument structure is unique to babashka, as it's accepting arguments formatted as [EDN.](https://github.com/edn-format/edn)
+The action we build calls the executable by referencing its path, since it will be located relative to the execution root, and will give the script a command-line argument.
+The command line argument structure is unique to babashka, as it accepts arguments formatted as [EDN.](https://github.com/edn-format/edn)
 We're using that argument structure to pass the file information that we'll be building as the artifact of this action.
 
 Now, let's write some code to replicate the command-line tool `pwd` in a file named `pwd.clj`:
@@ -215,7 +215,7 @@ bb_genrule = rule(
 ```
 
 We can now refer to the `data` argument in our scripts.
-Let's make a script which reads and echos data from other targets in `reader.clj`
+Let's make a script which reads and echoes data from other targets in `reader.clj`
 
 ```clojure
 (ns reader
@@ -439,7 +439,7 @@ bb_test = rule(
 ```
 
 To Bazel, tests are executables whose status code carries semantic meaning.
-Much of this rule's implementation is the same as with `bb_binary` aside from the indication that we're defining a rule for defining tests.
+Much of this rule's implementation is the same as with `bb_binary`, aside from the indication that we're defining a rule for defining tests.
 Let's define a basic unit test in `toolchains/babashka/example_test.clj`
 
 ```clojure
@@ -504,7 +504,7 @@ INFO: Build completed successfully, 1 total action
 //toolchains/babashka:example_test                              (cached) PASSED in 0.3s
 
 Executed 1 out of 1 test: 1 test passes.
-There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command-line option to see which ones these are.
 ```
 
 The output indicates the timeouts controlled by the `size` parameter we previously learned about are too large.
@@ -539,7 +539,7 @@ How do we use the rules with other operating systems?
 
 ## The Platforms Repo
 
-Because the babashka binary is platform dependent, we need some way to tell Bazel when it should use the OSX friendly version of babashka.
+Because the babashka binary is platform-dependent, we need some way to tell Bazel when it should use the OSX-friendly version of babashka.
 Thankfully, there is a first-class repo built to solve this problem.
 Let's install it into `MODULE.bazel`:
 
@@ -560,7 +560,7 @@ Which renders as:
 [![A graph containing all of the operating system and cpu architecture constrains we can define from the platforms repository](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/platforms_graph.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/platforms_graph.png)
 
 These labels will help us define the constraints we'll use to tell Bazel when to use the appropriate executable.
-To do that, we'll first declare repositories for a Windows and a Linux compatible version of babashka in `MODULE.bazel`:
+To do that, we'll first declare repositories for a Windows and a Linux-compatible version of babashka in `MODULE.bazel`:
 
 ```python
 http_archive(
@@ -628,7 +628,7 @@ bb_toolchain = rule(
 )
 ```
 
-This defines a `bb_toolchain` rule so we can provide a name to a `ToolchainInfo` instance- allowing us to connect the executable as a dependency of the rules dependant upon it.
+This defines a `bb_toolchain` rule so we can provide a name to a `ToolchainInfo` instance- allowing us to connect the executable as a dependency of the rules dependent upon it.
 We now need to update our `BUILD` file to link the three executables to names, and to then build toolchains to connect those executables to host system dependencies:
 
 ```python
@@ -1046,7 +1046,7 @@ Which renders as:
 
 [![A graph containing the expanded greeter package and all of the binaries which roll up into the babashka toolchain](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/toolchain_graph.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/toolchain_graph.png)
 
-Most importantly, we can see each of our architecture specific executables rolling up into our toolchain.
+Most importantly, we can see each of our architecture-specific executables rolling up into our toolchain.
 Like the dependencies we build between libraries and executables, we're using Bazel to define the tool relationships internal into the functionality we provide to consumers.
 When operating with Bazel, _everything_ is built on top of a dependency graph- and we're able to use a small, focused set of consistent tools to inspect that graph.
 We'll continue to rely upon these attributes moving forward, but for now, we'll call this lesson complete.
