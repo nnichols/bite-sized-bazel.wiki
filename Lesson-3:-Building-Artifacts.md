@@ -1,12 +1,12 @@
 # Building Artifacts
 
-Bazel is a declarative tool that describes the **artifacts** we'd like to create.
+Bazel is a declarative tool that describes the [**artifacts**](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#artifact) we'd like to create.
 This is different from other tools you may have used in the past to compile code and execute tests.
 For example, [Make](https://www.gnu.org/software/make/) is a tool which gives names to the sequences of actions and intermediate files needed to compile source code into a target.
 Makefiles also frequently use the `.PHONY` label to generate scripts whose primary purpose are side-effects: for example, executing a static analysis tool or removing temp files.
 For that reason, Makefile is generally imperative.
 
-In Bazel, we primarily declare what we want to build (e.g. a JAR, an executable binary) using **rules**.
+In Bazel, we primarily declare what we want to build (e.g. a JAR, an executable binary) using [**rules**](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#rule).
 Rules generally list their **sources**, which are files within our own package, and **dependencies**, which are targets from other packages.
 We can then build the artifact described by our rule, and Bazel will take care of the following:
 
@@ -74,7 +74,7 @@ We can see the same error was also emitted for the `//hello_world:demo` dependen
 
 ### Visibility
 
-Like most programming languages, Bazel has a concept for public and private functionality.
+Like most programming languages, Bazel has a concept for public and private functionality- in this case, it's called [visibility](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#visibility).
 Many rules, like filegroup, assume by default that targets are intended for the internal implementation of a smaller set of public available targets used as the package's API.
 
 Let's start by fixing the `//hello_world` BUILD file:
@@ -168,7 +168,7 @@ $ jenv doctor
 
 Our previous builds used the `filegroup` rule which is a part of Bazel itself.
 To compile code into executable binaries, we'll need to declare dependencies on the rules for our two programming languages.
-We can install the toolchains for Java and Python by updating our `MODULE.bazel` file:
+We can install the [toolchains](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#toolchain) for Java and Python by updating our `MODULE.bazel` file:
 
 ```python
 """
@@ -208,7 +208,7 @@ The last thing we need to do before we write some code is to configure Bazel's C
 
 Now, we need to tell Bazel which versions of Java and Bazel we plan on using.
 This configuration could be passed as a command-line option, but it's easy to forget, important to remember, and long to type.
-So, we'll create a `.bazelrc` file to configure how Bazel will behave by default.
+So, we'll create a [`.bazelrc`](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#bazelrc) file to configure how Bazel will behave by default.
 
 ```sh
 touch .bazelrc

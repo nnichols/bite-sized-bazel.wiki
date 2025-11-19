@@ -1,6 +1,6 @@
 # General Rules
 
-So far, we've used language-specific rules like `java_library` and `py_binary` to build our code.
+So far, we've used language-specific [rules](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#rule) like `java_library` and `py_binary` to build our code.
 Bazel also provides a set of general-purpose rules that can be used for a variety of tasks, regardless of the programming language.
 These rules are foundational building blocks that will be useful in many different scenarios.Unlike the language specific rules we installed in `MODULE.bazel`, the general rules can be used in BUILD files without needing to be loaded first.
 
@@ -161,7 +161,7 @@ Just another file in the inner world.
 Before we talk about more general rules, let's take a moment to discuss `tags`.
 `tags` is an attribute supported by most Bazel rules, which allows you to attach arbitrary string labels to targets.
 Several tags are conventionally used by Bazel; for example, the `"small"` tag we indicated with the `size` attribute in our test targets in [Lesson 5](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-5:-Executing-Tests) was attached as a tag.
-Tags can be inlined as strings, or can be loaded from `.bzl` files.
+Tags can be inlined as strings, or can be loaded from [`.bzl`](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#bzl-file) files.
 Before we continue, let's create a `tags.bzl` file in the root of our repository to define some common tags we'll use later:
 
 ```python

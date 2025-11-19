@@ -250,7 +250,7 @@ The above code introduces three new concepts:
   By default, the filename is relative to the package directory.
   In the above example, we're naming the output file with the same name as the label of the target being built.
 - `ctx.actions.write` creates an action that writes the given content to the specified output file.
-- `depset` is a data structure unique to Bazel and Starlark.
+- [`depset`](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#depset) is a data structure unique to Bazel and Starlark.
   It is similar to a set, but is aware of transitive dependency relationships.
   Here, we're using it to return the output file we created as part of the target's default information.
   This allows other targets to depend on the output file and any dependencies it may declare.
@@ -845,7 +845,7 @@ As we build artifacts with our rules, we may want to share information about tho
 For example, we may need to communicate our transitive dependencies or other metadata about our outputs.
 This is done with [providers](https://bazel.build/rules/lib/builtins/Provider).
 
-Let's see how providers work by creating a new rule that passes along a number to its dependencies.
+Let's see how [providers](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#provider) work by creating a new rule that passes along a number to its dependencies.
 
 ```sh
 touch rules/product.bzl

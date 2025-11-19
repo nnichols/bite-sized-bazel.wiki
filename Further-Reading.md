@@ -12,6 +12,13 @@
 - [General Rule Reference](https://bazel.build/reference/be/general)
 - [General Function Reference](https://bazel.build/reference/be/functions)
 - [Bazel Action API Overview](https://bazel.build/rules/lib/builtins/actions)
+- [Rule Authoring Challenges](https://bazel.build/rules/challenges)
+- [Symbolic Macros](https://bazel.build/extending/macros)
+- [Symbolic Macro Tutorial](https://bazel.build/rules/macro-tutorial)
+- [Bazel Toolchains](https://bazel.build/extending/toolchains)
+- [Bazel Repository Rules](https://bazel.build/versions/7.4.0/extending/repo)
+- [Bazel Platforms Reference](https://bazel.build/extending/platforms)
+- [Bazel Platforms Repo](https://github.com/bazelbuild/platforms)
 
 ### Developer Tooling
 
@@ -40,6 +47,8 @@
 - [jEnv Repository](https://github.com/jenv/jenv)
 - [Google Gson](https://github.com/google/gson)
 - [jUnit Unit Testing](https://junit.org/junit4/)
+- [Classpath](https://docs.oracle.com/javase/tutorial/essential/environment/paths.html)
+- [Manifest Files](https://docs.oracle.com/javase/tutorial/deployment/jar/manifestindex.html)
 
 ## Python Ecosystem
 
@@ -47,3 +56,15 @@
 - [json-lineage Repository](https://github.com/Salaah01/json-lineage)
 - [Python Unit Testing](https://docs.python.org/3/library/unittest.html)
 - [PEP 8 Style Guide](https://peps.python.org/pep-0008/)
+
+## Clojure Ecosystem
+
+- [Clojure](https://clojure.org/index)
+- [Babashka Documentation](https://babashka.org/)
+- [Extensible Data Notation](https://github.com/edn-format/edn)
+- [Cheshire Repository](https://github.com/dakrone/cheshire)
+- [Clojure Language Repository](https://github.com/clojure/clojure)
+- [Clojure spec.alpha Repository](https://github.com/clojure/spec.alpha)
+- [Clojure core.specs.alpha Repository](https://github.com/clojure/core.specs.alpha)
+- [Clojure tools.cli Repository](https://github.com/clojure/tools.cli)
+- [Clojars](https://clojars.org/)

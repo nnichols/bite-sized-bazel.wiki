@@ -25,8 +25,12 @@ The lessons build upon each other incrementally, and [develop the repository](ht
   - Extends Bazel by creating a symbolic macro which generates multiple targets at once
 - [Lesson 10: Toolchains](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-10:-Toolchains)
   - Extends Bazel with rules which have system-specific dependencies.
+- [Lesson 11: Advanced Toolchains](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-11:-Advanced-Toolchains)
+  - Extends Bazel with rules that require their own, language-specific source code
 
 ## Additional Resources
 
 - [Further Reading](https://github.com/nnichols/bite-sized-bazel/wiki/Further-Reading)
+  - A curated list of external resources to reference while completing lessons.
 - [Glossary](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary)
+  - The most important terms to understand while learning Bazel.

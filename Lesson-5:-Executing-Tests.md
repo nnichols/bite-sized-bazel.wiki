@@ -83,7 +83,7 @@ Therefor, the `:strings` we see above is equivalent to both `//libraries/stdlib/
 
 Now we've defined the test target.
 Previously, we've used `query`, `build`, and `run` with the Bazel CLI, and now we'll start using `test`.
-To run the unit tests we've just written, execute:
+To run the unit tests we've just written, execute the [test command](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#test-command):
 
 ```sh
 $ bazelisk test //libraries/stdlib/python:strings_test

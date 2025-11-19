@@ -1054,6 +1054,8 @@ We'll continue to rely upon these attributes moving forward, but for now, we'll 
 To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v10).
 
 [Previous - Lesson 9: Symbolic Macros](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-9:-Symbolic-Macros)
+|
+[Next - Lesson 11: Advanced Toolchains](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-11:-Advanced-Toolchains)
 
 ## Further Reading
 

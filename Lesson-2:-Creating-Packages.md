@@ -1,7 +1,7 @@
 # Creating Packages
 
-The primary unit of organization in Bazel is called a **package**.
-Packages are used to group multiple, related **targets** together.
+The primary unit of organization in Bazel is called a [**package**.](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#package)
+Packages are used to group multiple, related [**targets**](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#target) together.
 
 For example, a package defining a web service may define the following targets:
 
@@ -10,7 +10,7 @@ For example, a package defining a web service may define the following targets:
 - A unit test suite
 - A Docker image that contains the web server executable
 
-Each of these targets will be assigned a **label** which combines the name of the package with the name of the target.
+Each of these targets will be assigned a [**label**](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#label) which combines the name of the package with the name of the target.
 For example:
 
 - `//my_service:executable`
@@ -19,7 +19,7 @@ For example:
 - `//my_service:image`
 
 All labels have a structure of `// { package name } : { target name }`.
-To see all of the labels in our project, we'll run a query with Bazel.
+To see all of the labels in our project, we'll run a [query](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#query-command) with Bazel.
 
 ```sh
 $ bazelisk query //...
@@ -39,7 +39,7 @@ mkdir hello_world
 touch hello_world/BUILD
 ```
 
-Let's edit our BUILD file to define a single target.
+Let's edit our [BUILD](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#build-file) file to define a single target.
 To begin, we'll use a built-in **rule** which creates a target that groups files together.
 BUILD files are written in a language called Starlark, which is a dialect of Python that Bazel uses for configuration.
 
@@ -235,6 +235,7 @@ dot -Tpng < visualizations/src/filegroup_deps.gv  > visualizations/out/filegroup
 [![A graph relationship showing a dependency from the collector package to our other packages](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/filegroup_deps.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/filegroup_deps.png)
 
 We can see the directional relationship from `//collector:demo` to `"//hello_world:demo"` and `"//hello_world/inner_world:documentation"`.
+The relationships between all of our targets is stored in a [target graph.](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#target-graph)
 However, the default output has grouped our. two direct dependencies together to save some space.
 If you'd like to see an ungrouped version of the output we can pass an additional flag `--nograph:factored`.
 

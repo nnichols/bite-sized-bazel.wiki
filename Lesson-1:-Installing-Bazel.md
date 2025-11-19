@@ -2,7 +2,7 @@
 
 ## Creating A Repository
 
-Throughout this guide, we'll use Bazel to build a monorepo comprising multiple deployable applications with shared libraries.
+Throughout this guide, we'll use [Bazel](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#bazel) to build a monorepo comprising multiple deployable applications with shared libraries.
 To start, we'll need to create the repository itself.
 
 ```sh
@@ -26,7 +26,7 @@ Bazel supports a variety of operating systems, including Linux, macOS, and Windo
 Bazel is available on most package managers, and they maintain official installation instructions for each platform.
 You can find the official installation instructions on the [Bazel website.](https://bazel.build/install)
 We recommend installing and using Bazel with [Bazelisk](https://github.com/bazelbuild/bazelisk).
-Bazelisk is a launcher for Bazel that selects the appropriate version of the tool from repository-level configuration.
+[Bazelisk](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#bazelisk) is a launcher for Bazel that selects the appropriate version of the tool from repository-level configuration.
 
 While our instructions will generally use the `bazelisk` command from the CLI, almost every use can be replaced with `bazel` with the same result.
 Once you have everything installed, you can verify the installation by running:
@@ -63,7 +63,7 @@ echo "8.3.1" > .bazelversion
 ```
 
 To begin using Bazel, we'll need to create a `MODULE.bazel` file in the root of the repository.
-This file declares the root module for the repository, and will be used to manage dependencies in the future.
+This file declares the root [module](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#module) for the [repository](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#repository), and will be used to manage dependencies in the future.
 
 Let's create that file now.
 
@@ -77,7 +77,7 @@ module(name = "bite-sized-bazel", version = "1.0")
 ```
 
 This declares a module named `bite-sized-bazel` at version `1.0`, which represents the entire repository.
-Now that we have a MODULE declared, we can execute our first build:
+Now that we have a `MODULE` declared, we can execute our first [build](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#build-command):
 
 ```sh
 $ bazelisk build

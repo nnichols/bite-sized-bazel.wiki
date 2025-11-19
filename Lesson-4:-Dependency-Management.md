@@ -4,7 +4,7 @@ So far, the code we've written in this tutorial has been self-contained.
 In the real world, this is rarely the case.
 As we build software, it's natural to solve common problems and create reusable abstractions.
 Further, we often rely on the work of other developers and other organizations that have published libraries and frameworks we'd like to use.
-Today, we'll see how internal and external dependencies are managed in Bazel.
+Today, we'll see how internal and external [dependencies](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#dependency) are managed in Bazel.
 
 ## Authoring Libraries
 
@@ -306,6 +306,7 @@ Now that all of the pieces are in place, let's download Gson and its transitive 
 To do this we'll run a target that's defined in `rules_jvm_external`, which we aliased as `maven` in our MODULE file.
 So far, all of our packages have belonged to the `bite-size-bazel` repo, so we've been able to ignore identifying in which repository our targets are defined.
 To refer to targets in other repositories, we'll prefix the label with `@< repository name >`- in this case, `@maven`.
+We'll also be using Bazel to build and execute a binary in a single pass with the [run command.](https://github.com/nnichols/bite-sized-bazel/wiki/Glossary#run-command)
 
 ```sh
 $ bazelisk run @maven//:pin

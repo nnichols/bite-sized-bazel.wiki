@@ -1,5 +1,7 @@
 # Glossary
 
+These are the most important terms to understand while learning Bazel.
+
 ## Action
 
 Actions are commands Bazel coordinates that transform input artifacts into output artifacts.
