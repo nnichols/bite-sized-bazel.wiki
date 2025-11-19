@@ -2,7 +2,7 @@
 
 In [Lesson 8,](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-8:-Build-Tools) we learned how to programmatically access and manipulate the content of `BUILD` files with `buildozer`.
 While completing that lesson, you may have thought to yourself, "Why do I want a separate tool for this? Can I programmatically define BUILD files with Starlark?"
-[Lesson 7](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-7:-Authoring-Rules) taught us how we can define new rules which generate a single rule target when used.
+[Lesson 7](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-7:-Authoring-Rules) taught us how we can define new rules that generate a single rule target when used.
 Today, we'll learn about symbolic macros, which can be used to generate multiple rule targets at once.
 
 ## Motivation
@@ -129,15 +129,15 @@ While writing the above rule, a thought may have occurred to you, "Can I write t
 
 This is one of the core philosophical differences between Bazel and other build tools you may have used in the past- modifying the current workspace or module as a side-effect of evaluating rules is actively discouraged.
 One of Bazel's core principles is that builds must be reproducible.
-Modifying the current workspace or module as a side-effect would violate that principle, because each invocation of `bazel build` or `bazel run` would modify the source tree, causing future instance of Bazel commands to produce _different_ results.
-Violations like these, or embedding current timestamps/dates into build artifacts limits how reproducible, and by extension how correct, our builds are.
+Modifying the current workspace or module as a side-effect would violate that principle, because each invocation of `bazel build` or `bazel run` would modify the source tree, causing future instances of Bazel commands to produce _different_ results.
+Violations like these, or embedding current timestamps/dates into build artifacts, limit how reproducible, and by extension how correct, our builds are.
 Bazel's philosophy prefers solutions with the following properties in this order:
 
 - **Correctness**: Builds must be correct.
   For a given source tree, the output of the same build should always be the same, regardless of what the output tree looks like.
 - **Throughput**: The build system must strive to consistently produce consumable results, especially when utilizing shared computational resources.
-- **Ease of Use**: When multiple implementations are equally correct and have similar throughput profiles, prefer the solution which is easier to use.
-- **Latency**: All other things being equal, prefer the solution which arrives at output earlier.
+- **Ease of Use**: When multiple implementations are equally correct and have similar throughput profiles, prefer the solution that is easier to use.
+- **Latency**: All other things being equal, prefer the solution that arrives at output earlier.
 
 Ultimately, users should always be able to run `bazel build //...` and `bazel test //...` without any previous invocations or local state present, without needing multiple invocations or manual intervention.
 
@@ -259,7 +259,7 @@ INFO: Build completed successfully, 1 total action
 This simplifies the multiple invocations of `genrule` that we had relied upon previously.
 Now that we have this in place, let's see why macros are considered powerful.
 Let's say that we'd like a JSON representation of our `graphviz` files.
-Previously, we'd need to create a `genrule` for the JSON formatted output, or mutate the existing `genrule` to allow for new arguments.
+Previously, we'd need to create a `genrule` for the JSON-formatted output, or mutate the existing `genrule` to allow for new arguments.
 We'd then need to update `BUILD` files to either invoke the new rule or to pass the arguments to use the correct format.
 Using a macro, we can build both with the existing `BUILD` files by extending our macro:
 
@@ -480,21 +480,21 @@ INFO: Build completed successfully, 1 total action
 In a few terse expressions, we've quickly expanded the functionality of our repo.
 
 This is both a strength and a weakness of macros.
-On the one hand, it gives us an extensible mechanism for re-usable, pattern-based rule definitions.
-On the other, we are now defining rule targets whose labels do not appear in source code and require reading intermediate code to understand how a target is build.
-Macros offer a lot of power; however, they come with real cognitive overheard.
+On the one hand, it gives us an extensible mechanism for reusable, pattern-based rule definitions.
+On the other hand, we are now defining rule targets whose labels do not appear in source code and require reading intermediate code to understand how a target is built.
+Macros offer a lot of power; however, they come with real cognitive overhead.
 Additionally, this modifies how Bazel determines what work needs to occur.
 
 ### Bazel Phases
 
 Bazel separates the commands it receives into three distinct phases: `Loading`, `Analysis`, and `Execution`.
-The phases determine when `BUILD` files, rules, macros, and their affects on the system are realized, read, and expanded:
+The phases determine when `BUILD` files, rules, macros, and their effects on the system are realized, read, and expanded:
 
 #### Loading Phase
 
 The first phase of a build is where Bazel executes `BUILD` files to understand package structures and contents.
 Macros, and certain functions, like `glob()`, are evaluated in this phase.
-This phase does not stand alone, and runs interleaved with the second phase of the build,  `analysis`, to build up a target graph.
+This phase does not stand alone and runs interleaved with the second phase of the build,  `analysis`, to build up a target graph.
 
 #### Analysis Phase
 
@@ -506,12 +506,12 @@ This is the phase in which rule implementations are evaluated.
 
 The third phase executes the actions in the action graph created during the analysis phase.
 These actions invoke executables (compilers, scripts) to read and write artifacts.
-The execution phases follows the action graph in topological order, building the intermediate artifacts that are used as dependencies later in the execution phase.
+The execution phase follows the action graph in topological order, building the intermediate artifacts that are used as dependencies later in the execution phase.
 
 ## State of the Repo
 
 The `graphviz` macro, and the `genrules` we used to approximate it earlier will now appear in the target graph.
-Let's vizualize them the way we have been in previous lessons:
+Let's visualize them the way we have been in previous lessons:
 
 ```sh
 bazelisk query "//..." --output=graph --nograph:factored > visualizations/src/macros_graph_unfactored.gv
@@ -523,7 +523,7 @@ Which produces:
 [![The overall graph of our repository- showing the new graphviz nodes and visualizations](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/macros_graph_unfactored.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/macros_graph_unfactored.png)
 
 As the top-level graph continues to expand, we can see that a lot of horizontal space is being consumed.
-Back in Lesson 2, we first looked at a factored graph, which attempted to save hoizontal rendering space by aggregating targets at the same depth/dependency structure in single nodes.
+Back in Lesson 2, we first looked at a factored graph, which attempted to save horizontal rendering space by aggregating targets at the same depth/dependency structure in single nodes.
 Now that our repository's graph is more complex, let's see how that factorization works at scale:
 
 ```sh
@@ -531,7 +531,7 @@ bazelisk query "//..." --output=graph > visualizations/src/macros_graph.gv
 dot -Tpng < visualizations/src/macros_graph.gv > visualizations/out/macros_graph.png
 ```
 
-[![The overall graph of our repository- showing the new graphviz nodes and visualizations. This visualization compacts mutliple nodes that share the same dependency structure down to save visual space](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/macros_graph.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/macros_graph.png)
+[![The overall graph of our repository- showing the new graphviz nodes and visualizations. This visualization compacts multiple nodes that share the same dependency structure down to save visual space](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/macros_graph.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/heads/master/visualizations/out/macros_graph.png)
 
 This gives us a more compact view of the graph state.
 Additionally, we can continue to write queries targeting specific areas of the graph we need to zoom into.

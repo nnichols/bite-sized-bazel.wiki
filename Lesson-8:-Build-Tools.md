@@ -3,15 +3,15 @@
 Over the last few lessons, we've expanded the quantity and complexity of the Starlark we're writing.
 As we continue, we'll want to follow the conventions and practices you'll see in other Bazel repositories.
 Additionally, we'll need more powerful tools as our repository grows in scope and scale.
-Bazel's maintainers publish tools to solve these problems too.
+Bazel's maintainers publish tools to solve these problems, too.
 Today, we'll cover two tools that make Bazel maintenance easier: `buildifier` and `buildozer`.
 
 ## Installation
 
 `buildifier` and `buildozer` are both defined in the [`buildtools`](https://github.com/bazelbuild/buildtools) repository.
 `buildifier` is both the standard formatter for BUILD and .bzl files as well as a linter.
-`buildozer` is a command line tool that lets us update BUILD files programatically.
-Both tools are available on several package managers, and can also be built from source.
+`buildozer` is a command-line tool that lets us update BUILD files programmatically.
+Both tools are available on several package managers and can also be built from source.
 The official installation instructions are available on GitHub:
 
 - [buildifier README](https://github.com/bazelbuild/buildtools/blob/main/buildifier/README.md)
@@ -38,7 +38,7 @@ In general, Bazel recommends following the [PEP 8 Style Guide](https://peps.pyth
 
 - Bazel strictly enforces that variables prefixed with `_` are private
 - There are no strict line length limits.
-  The 79 character per line limit from PEP 8 is recommended when possible; however, automated changes may frequently exceed that limit.
+  The 79-character per line limit from PEP 8 is recommended when possible; however, automated changes may frequently exceed that limit.
 - PEP 8 guidance on Python Language features not present in Starlark may be ignored.
   For example, the `is` operator does not exist in Starlark, so it cannot be used for the comparison of singletons.
 
@@ -77,7 +77,7 @@ The file currently looks like:
 
 ```python
 """
-A build rule which does nothing.
+A build rule that does nothing.
 """
 
 def _noop_binary_impl(ctx):
@@ -147,8 +147,8 @@ print_binary = rule(
 ```
 
 Normally, the `print` calls we've strewn about would be distracting to users.
-In production rules, they should be removed entirely, or commented out until future rule authors need to consult their values intentionally.
-In this repository, we're consulting the values for education purposes, so we'll suppress the warnings.
+In production rules, they should be removed entirely or commented out until future rule authors need to consult their values intentionally.
+In this repository, we're consulting the values for educational purposes, so we'll suppress the warnings.
 `buildifier` can inspect comment strings, and checks for a special form which can be used to ignore single instances of a warning.
 It is helpful in select circumstances; however, adhering to the style guide creates the most consistent developer experience.
 Disable linter warnings only when necessary.
@@ -183,7 +183,7 @@ Now we should finally see no results returned from `buildifier`:
 buildifier --lint=warn -r ./
 ```
 
-As we did before, we'll also validate that the rules still functions correctly:
+As we did before, we'll also validate that the rules still function correctly:
 
 ```sh
 $ bazelisk build //rules:print
@@ -212,7 +212,7 @@ We've also been using the `query` command to inspect the state of the repository
 
 The first `buildozer` command we'll learn about is `print`.
 We can use `print` to perform static analysis of BUILD files, without needing to evaluate the rules they contain.
-This allows us to ask questions which may not be answered through the target graph.
+This allows us to ask questions that may not be answered through the target graph.
 
 For example, we can see what kind of rule defines the `//rules:print` target we just edited.
 
@@ -248,7 +248,7 @@ print_binary(
 )
 ```
 
-We can also print the name of every rule in the `rules` package which was defined with the `product` rule we wrote in Lesson 7.
+We can also print the name of every rule in the `rules` package, which was defined with the `product` rule we wrote in Lesson 7.
 
 ```sh
 $ buildozer 'print name' //rules:%product
@@ -265,7 +265,7 @@ $ buildozer 'print deps' //greeter:java_json
 [//libraries/stdlib/java:strings @maven//:com_google_code_gson_gson]
 ```
 
-With a few other command line tools, like `sed`, `awk`, and `cut`, we can very quickly process information about our BUILD files.
+With a few other command-line tools, like `sed`, `awk`, and `cut`, we can very quickly process information about our BUILD files.
 If we need to update BUILD files with that information, we can also use `buildozer`.
 
 ### Modifying BUILDs
@@ -310,7 +310,7 @@ $ buildozer 'add deps //rules:twenty_four //rules:five' //rules:one_hundred_twen
 fixed ~/bite-sized-bazel/rules/BUILD
 ```
 
-Let's try building that target, and inspecting the file it produces:
+Let's try building that target and inspecting the file it produces:
 
 ```sh
 $ bazelisk build //rules:one_hundred_twenty
