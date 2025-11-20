@@ -4,7 +4,7 @@ In [Lesson 10,](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-10:-Too
 Clojure, as a hosted language, can execute in many different environments- each with their own considerations.
 The most common environment is the Java Virtual Machine (JVM), which grants users of the language access to all of the libraries in the Java ecosystem.
 Our implementation for a clojure toolchain targeting Babashka came with several dependencies pre-installed.
-If we'd like to being using Clojure with Maven dependencies, we'll need to make another toolchain.
+If we'd like to begin using Clojure with Maven dependencies, we'll need to make another toolchain.
 
 ## Toolchain Dependencies, Part 2
 
@@ -22,7 +22,7 @@ To begin, we'll need to import the dependencies our toolchain will depend upon.
 Like our Babashka toolchain, these dependencies will be declared in `MODULE.bazel`.
 In this case, our dependencies are Java JARs, not tarballs.
 Thankfully, the `bazel_tools` internal repository contains a special utility for this purpose.
-The `jvm_import_external` rule behaves like `http_archive`, which additional functionality to support JARs.
+The `jvm_import_external` rule behaves like `http_archive`, with additional functionality to support JARs.
 Let's import each of the dependencies we'll need to build our toolchain:
 
 ```python
@@ -73,7 +73,7 @@ jvm_import_external(
 ```
 
 The `jvm_import_external` interface is also similar to `http_archive`.
-We declare the URL pointing to the artifact we're interested, provide a SHA256 checksum to verify its contents, and assign it a name.
+We declare the URL pointing to the artifact we're interested in, provide a SHA256 checksum to verify its contents, and assign it a name.
 This rule also leverages a template `BUILD` file, so we don't need to inline one.
 For this toolchain, we'll be authoring the underlying build programs themselves, so we've installed some dependencies to help with that too.
 In total, we've installed:
@@ -193,10 +193,10 @@ This toolchain has three attributes that we need to satisfy:
 - `_jdk`: The Java Development Kit is the Java runtime we'll be leveraging in our scripts.
           For this toolchain, we'll be using the one from the `bazel_tools` repo- which is also where `jvm_import_external` came from.
           This points to the same JDK as our Java toolchain.
-- `_scripts`: The scripts `filegroup` we just created.
+- `_scripts`: The `:scripts` `filegroup` we just created.
               This will eventually contain the code we need to execute tests and to bundle code into libraries.
 - `classpath`: The Java JARs which must be available on the [Java Classpath](https://docs.oracle.com/javase/tutorial/essential/environment/paths.html) for the toolchain to be able to execute.
-               For those unfamiliar with with JVM, the Classpath configures the Java Virtual Machine where user-defined class files, like the JARs we imported, are found.
+               For those unfamiliar with the JVM, the Classpath configures the Java Virtual Machine where user-defined class files, like the JARs we imported, are found.
 
 We can see these descriptions also exist on the `doc` attribute of our rule's attributes.
 This can be used to communicate information to our consumers through a language server protocol implementation, or through documentation generation tools.
@@ -370,7 +370,7 @@ This rule defines the following attributes:
 
 This information is passed into a `depset`, like the ones we wrote in [Lesson 7,](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-7:-Authoring-Rules) but this time including information about the runtime dependencies of our toolchain (The JDK) and of our script (The `deps`).
 We use that `depset` to generate the Classpath file our toolchain needs.
-With all of that, we write our executable file which runs the `java` dependency from our toolchain against the `clojure.main` class we got from out external dependency.
+With all of that, we write our executable file which runs the `java` dependency from our toolchain against the `clojure.main` class we got from our external dependency.
 That class contains the execution and compilation code we need to run a clojure program.
 That said, we now need to bundle some dependencies for our binary to call.
 To do that, we'll need to make a `clojure_library` target.
@@ -631,10 +631,10 @@ Our rule also declares a dependency on the new toolchain, and calls out that it 
 That means the JARs we produce with this rule could be consumed by other libraries in our repository.
 
 The implementation of our rule looks a little different than the rules we've written before.
-Many of our rules have directly set attributes in methods like `ctx.actions.run`, occasionally using variable created above.
+Many of our rules have directly set attributes in methods like `ctx.actions.run`, occasionally using the variables created above.
 In this rule, we're using Starlark to more programmatically and iteratively update the arguments ahead of them being used.
 Depending on the complexity of the rule being implemented, either version may become more or less readable.
-Overtime, you preferences between the forms may change as you use new tools to work with rule implementation code, or as you work with other developers.
+Over time, your preferences between the forms may change as you use new tools to work with rule implementation code, or as you work with other developers.
 
 The most important sections of the code above are described below.
 
@@ -985,11 +985,11 @@ sed -E "s=(^|:)=\1$BAZEL_ROOT/=g" $BAZEL_ROOT/toolchains/clojure/example-test.cl
 For better or for worse, the line-breaks and indentation we use when defining rules carries over to the resultant scripts.
 This generally does not incur functional problems; however, it is important to balance the readability of the source with the generated result.
 With that, we have parity with the toolchains we've previously used.
-We'll used that to bring our clojure implementation up to parity with what we've written in Java and Python.
+We'll use that to bring our clojure implementation up to parity with what we've written in Java and Python.
 
 ## Using the Toolchain
 
-To prove our toolchain has the same functionality as the ones we've used before, we'll start be loading an external dependency and declaring a language-specific tag to use.
+To prove our toolchain has the same functionality as the ones we've used before, we'll start by loading an external dependency and declaring a language-specific tag to use.
 In `tags.bzl`, we'll update it to contain the following:
 
 ```python
@@ -1061,7 +1061,7 @@ clojure_test(
 ```
 
 We'll need to handle JSON for our future `greeter` example, so let's install a dependency on [Cheshire.](https://github.com/dakrone/cheshire)
-This dependency is bundled as a JAR that we can install from [Clojars-](https://clojars.org/) which means we can reuse the configuration to install external dependencies for out buildable targets.
+This dependency is bundled as a JAR that we can install from [Clojars-](https://clojars.org/) which means we can reuse the configuration to install external dependencies for our buildable targets.
 We'll first edit `MODULE.bazel`
 
 ```python
@@ -1380,7 +1380,7 @@ INFO: Running command line: bazel-bin/greeter/clojure <args omitted>
 Hello, Nick
 ```
 
-With that work done, we've proved that out clojure toolchain is fully functional and as powerful as the features of the Java and Python toolchains we've seen so far.
+With that work done, we've proved that our clojure toolchain is fully functional and as powerful as the features of the Java and Python toolchains we've seen so far.
 Bazel provides all of the features required to extend support to languages which don't already have first-class toolchains.
 While it will require language and platform-specific expertise to implement, Bazel provides a consistent interface for these extensions.
 That said, this is a good time to reflect on the progress we've made.
@@ -1401,7 +1401,7 @@ First, we'll inspect `visualizations/out/clojure_json_dependencies_unfactored.pn
 
 [![A graph containing the full dependencies, including the toolchain authored in this lesson, for greeter:clojure_json](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v11/visualizations/out/clojure_json_dependencies_unfactored.png)](https://raw.githubusercontent.com/nnichols/bite-sized-bazel/refs/tags/v11/visualizations/out/clojure_json_dependencies_unfactored.png)
 
-This visualization, like the one we saw for Java grows expansive quickly- libraries like Gson and Cheshire have their own, rich dependency graphs.
+This visualization, like the one we saw for Java, grows expansive quickly- libraries like Gson and Cheshire have their own, rich dependency graphs.
 Our Java dependency management tooling allows us to understand the total dependency graph we rely upon, even for JARs containing clojure code.
 We can also view the graph which elides information about out toolchain by inspecting `visualizations/out/clojure_json_dependencies_unfactored_no_tool_deps.png`:
 
