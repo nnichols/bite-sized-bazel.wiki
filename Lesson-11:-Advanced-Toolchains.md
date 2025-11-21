@@ -1,7 +1,7 @@
 # Advanced Toolchains
 
 In [Lesson 10,](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-10:-Toolchains) we created a toolchain that allowed us to define targets written in [Clojure for execution with Babashka.](https://babashka.org/)
-Clojure, as a hosted language, can execute in many different environments- each with their own considerations.
+Clojure, as a hosted language, can execute in many different environments- each with its own considerations.
 The most common environment is the Java Virtual Machine (JVM), which grants users of the language access to all of the libraries in the Java ecosystem.
 Our implementation for a clojure toolchain targeting Babashka came with several dependencies pre-installed.
 If we'd like to begin using Clojure with Maven dependencies, we'll need to make another toolchain.
@@ -119,7 +119,7 @@ touch toolchains/clojure/BUILD
 touch toolchains/clojure/clojure_toolchain.bzl
 ```
 
-As mentioned above, this toolchain will require that we write some code of our own.
+As mentioned above, this toolchain will require that we write some code ourselves.
 For that, we'll create a separate package to contain our implementation scripts.
 
 ```sh
@@ -196,10 +196,10 @@ This toolchain has three attributes that we need to satisfy:
 - `_scripts`: The `:scripts` `filegroup` we just created.
               This will eventually contain the code we need to execute tests and to bundle code into libraries.
 - `classpath`: The Java JARs which must be available on the [Java Classpath](https://docs.oracle.com/javase/tutorial/essential/environment/paths.html) for the toolchain to be able to execute.
-               For those unfamiliar with the JVM, the Classpath configures the Java Virtual Machine where user-defined class files, like the JARs we imported, are found.
+               For those unfamiliar with the JVM, the Classpath configures the Java Virtual Machine to declare where user-defined class files, like the JARs we imported, are located.
 
-We can see these descriptions also exist on the `doc` attribute of our rule's attributes.
-This can be used to communicate information to our consumers through a language server protocol implementation, or through documentation generation tools.
+We can also see these descriptions in the `doc` attribute of our rule's attributes.
+This can be used to communicate information to our consumers through a language server protocol implementation or through documentation generation tools.
 We'll learn more about those in a future lesson.
 
 Further up in the code we wrote, we'll also see what our toolchain can provide.
@@ -268,7 +268,7 @@ Now that we have a toolchain, let's see if we can generate a runnable binary.
 
 ### Running A Binary
 
-To develop some muscle memory, we'll start by defining a rule which does not need to leverage a script.
+To develop some muscle memory, we'll start by defining a rule that does not need to leverage a script.
 This will allow us to see our toolchain in a rule with the least amount of overhead.
 We'll start by creating a file for our rule:
 
@@ -370,7 +370,7 @@ This rule defines the following attributes:
 
 This information is passed into a `depset`, like the ones we wrote in [Lesson 7,](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-7:-Authoring-Rules) but this time including information about the runtime dependencies of our toolchain (The JDK) and of our script (The `deps`).
 We use that `depset` to generate the Classpath file our toolchain needs.
-With all of that, we write our executable file which runs the `java` dependency from our toolchain against the `clojure.main` class we got from our external dependency.
+With all of that, we write our executable file, which runs the `java` dependency from our toolchain against the `clojure.main` class we got from our external dependency.
 That class contains the execution and compilation code we need to run a clojure program.
 That said, we now need to bundle some dependencies for our binary to call.
 To do that, we'll need to make a `clojure_library` target.
@@ -884,7 +884,7 @@ clojure_test = rule(
 The above code is remarkably similar to the `clojure_binary` rule we wrote previously.
 As we covered in [Lesson 5,](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-5:-Executing-Tests) tests _are_ executables whose exit codes carry special meaning.
 The only difference between the two targets is one that we've made.
-In the above code, the source code file put under test can be passed in as attributes of our rule.
+In the above code, the source code file to be tested can be passed in as attributes of our rule.
 Again, this follows the conventions of the language we're building a toolchain for.
 Clojure dependencies typically do not contain test code or test namespaces bundled as dependencies.
 We, as rule authors, can choose to respect this convention, or, if we wanted to, could establish our own: Bazel will allow us to orchestrate either.
