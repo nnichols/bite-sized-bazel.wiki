@@ -129,7 +129,7 @@ While writing the above rule, a thought may have occurred to you, "Can I write t
 
 This is one of the core philosophical differences between Bazel and other build tools you may have used in the past- modifying the current workspace or module as a side-effect of evaluating rules is actively discouraged.
 One of Bazel's core principles is that builds must be reproducible.
-Modifying the current workspace or module as a side-effect would violate that principle, because each invocation of `bazel build` or `bazel run` would modify the source tree, causing future instances of Bazel commands to produce _different_ results.
+Modifying the current workspace or module as a side-effect would violate that principle, because each invocation of `bazel build` or `bazel test` would modify the source tree, causing future instances of Bazel commands to produce _different_ results.
 Violations like these, or embedding current timestamps/dates into build artifacts, limit how reproducible, and by extension how correct, our builds are.
 Bazel's philosophy prefers solutions with the following properties in this order:
 
@@ -140,6 +140,7 @@ Bazel's philosophy prefers solutions with the following properties in this order
 - **Latency**: All other things being equal, prefer the solution that arrives at output earlier.
 
 Ultimately, users should always be able to run `bazel build //...` and `bazel test //...` without any previous invocations or local state present, without needing multiple invocations or manual intervention.
+Developers and repositories may choose to adopt other tools and scripts which do modify the source tree, but they are considered to be outside  of Bazel's scope- for example, `buildozer`.
 
 ## Symbolic Macros for Rules
 
