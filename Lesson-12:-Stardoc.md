@@ -40,7 +40,7 @@ noop_binary = rule(
 Now the `noop_binary` rule carries that metadata with it.
 In our case, we've maintained a one-to-one relationship between `.bzl` files and the rules contained within them.
 Further, the `noop_binary` rule doesn't do anything, so our first pass at documentation isn't very interesting.
-Let's try adding documentation to a rule which defines `attrs` to see how we can document our expectations from users.
+Let's try adding documentation to a rule that defines `attrs` to see how we can document our expectations from users.
 For example, `rules/greeter.bzl`:
 
 ```python
@@ -194,7 +194,7 @@ Stardoc gives us everything we'd need to get started as consumers of the rule:
 
 - Where the rule is located
 - How the rule is invoked
-- What attributes the rule supports
+- Which attributes the rule supports
 
 In the generated output, you may have noticed a reference to `skydoc`.
 Skydoc was an earlier tool for API documentation generation that was officially deprecated in 2019- with stardoc being the most common replacement.
@@ -209,7 +209,7 @@ Let's see if there is an easier way.
 [Skylib](https://github.com/bazelbuild/bazel-skylib) is a Starlark utility library published by Bazel's core team.
 As we begin to take on more complex and robust tasks in Starlark, we'll leverage the tools contained in that repository to simplify our work.
 For example, we'd like to be able to refer to groups of `.bzl` files as dependencies.
-With that in place, we'd be able to radically simplify the generation of documentation with stardoc.
+With that in place, we'd be able to simplify the generation of documentation with stardoc.
 Like stardoc, we'll first need to install skylib as a dependency in `MODULE.bazel`:
 
 ```python
@@ -250,7 +250,7 @@ bzl_library(
 )
 ```
 
-Now we can use `//rules:rules_source` as dependency for stardoc generation.
+Now we can use `//rules:rules_source` as a dependency for stardoc generation.
 Before continuing, we'll do the same for the other functionality we'd like to document.
 We'll add a similar `bzl_library` rule target in `macros/BUILD`, `toolchains/babashka/BUILD`, and `toolchains/clojure/BUILD`.
 
@@ -427,7 +427,7 @@ genrule(
 Since we're now `load`ing rules in our rule definitions, we need to let stardoc know about our dependencies.
 The `bzl_library` targets we defined earlier satisfy those dependencies, so we've included them above.
 We're also taking a more explicit approach in the above, by specifying the specific `symbol_names` we want documentation for.
-Like Bazel's concept of visibility we learned about in [Lesson 3,](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-3:-Building-Artifacts) stardoc allows us to be selective about the details we want to consider private.
+Like Bazel's concept of visibility, which we learned about in [Lesson 3](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-3:-Building-Artifacts) stardoc allows us to be selective about the details we want to consider private.
 
 This is a lot to build in a command-by-command fashion, so let's try something new: building all of `bite-sized-bazel` at once:
 
@@ -457,9 +457,9 @@ INFO: Build completed successfully, 619 total actions
 ```
 
 This command is shorthand for building all targets in the `bite-sized-bazel` module.
-Being able to run this command from a fresh repository without prior setup is the gold standard for projects which use Bazel.
+Being able to run this command from a fresh repository without prior setup is the gold standard for projects that use Bazel.
 We can also see the importance of removing the `print` statements buildifier previously warned us about- in a large project, this output could become overwhelming, and obfuscate important information.
-That said, we now have markdown files for each of the documentation sets we've built, as well as a markdown file which contains all of the content together:
+That said, we now have markdown files for each of the documentation sets we've built, as well as a markdown file that contains all of the content together:
 
 - `bazel-bin/doc_hub/babashka_toolchain_docs.md`
 - `bazel-bin/doc_hub/build_api.md`
@@ -484,7 +484,7 @@ greeter_rule(<a href="#greeter_rule-name">name</a>, <a href="#greeter_rule-usern
 Why does the load statement point to `doc_hub:rules.bzl` instead of `rules:greeter.bzl`?
 In `doc_hub/rules.bzl` we actually created __a new rule__ `greeter_rule` which is exactly identical to the one in the `rules` directory.
 The contents of `doc_hub/rules.bzl` could be `load`ed in other `BUILD` files.
-This allows us to take the advantages of two organizational strategies:
+This allows us to take advantage of two organizational strategies:
 
 - Our build functionality can be written in easy-to-read, isolated files
 - Our users can refer to our rules and documentation about them from singular sources
