@@ -13,6 +13,7 @@
   - [Lesson 9: Symbolic Macros](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-9:-Symbolic-Macros)
   - [Lesson 10: Toolchains](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-10:-Toolchains)
   - [Lesson 11: Advanced Toolchains](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-11:-Advanced-Toolchains)
+  - [Lesson 12: Stardoc](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-12:-Stardoc)
 - [Repository States](https://github.com/nnichols/bite-sized-bazel)
   - [v1](https://github.com/nnichols/bite-sized-bazel/tree/v1)
   - [v2](https://github.com/nnichols/bite-sized-bazel/tree/v2)
@@ -25,3 +26,4 @@
   - [v9](https://github.com/nnichols/bite-sized-bazel/tree/v9)
   - [v10](https://github.com/nnichols/bite-sized-bazel/tree/v10)
   - [v11](https://github.com/nnichols/bite-sized-bazel/tree/v11)
+  - [v12](https://github.com/nnichols/bite-sized-bazel/tree/v12)

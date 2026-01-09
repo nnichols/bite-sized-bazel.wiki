@@ -25,6 +25,8 @@
 - [buildifier README](https://github.com/bazelbuild/buildtools/blob/main/buildifier/README.md)
 - [buildifier Warnings](https://github.com/bazelbuild/buildtools/blob/main/WARNINGS.md)
 - [buildozer README](https://github.com/bazelbuild/buildtools/blob/main/buildozer/README.md)
+- [skylib README](https://github.com/bazelbuild/bazel-skylib)
+- [stardoc README](https://github.com/bazelbuild/stardoc)
 
 ### Language Guides
 

@@ -224,6 +224,13 @@ First Encountered: [Lesson 6: General Rules](https://github.com/nnichols/bite-si
 A rule target is a target that is an instance of a rule.
 It is defined in a BUILD file using a rule, and produces one or more output artifacts.
 
+## Stardoc
+
+Stardoc is a documentation generator for Starlark.
+It parses rules, macros, aspects, and providers to generate API documentation in multiple formats.
+
+First Encountered: [Lesson 12: Stardoc](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-12:-Stardoc)
+
 ## Starlark
 
 Starlark is a restricted dialect of Python used to write Bazel BUILD files and extensions.

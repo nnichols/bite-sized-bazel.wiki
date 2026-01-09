@@ -1423,6 +1423,8 @@ As we continue to iterate on this repository, we'll continue to invest in tools 
 To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v11).
 
 [Previous - Lesson 10: Toolchains](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-10:-Toolchains)
+|
+[Next - Lesson 12: Stardoc](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-12:-Stardoc)
 
 ## Further Reading
 
