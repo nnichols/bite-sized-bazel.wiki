@@ -338,7 +338,7 @@ Congratulations, you've built and executed your first two binaries with Bazel!
 To see how that has impacted the overall graph of our project, let's run a query with unfactored graph output:
 
 ```sh
-bazelisk query '//...' --output graph --nograph:factored > visualizations/src/basic_build_unfactored.graph
+bazelisk query '//...' --output graph --nograph:factored > visualizations/src/basic_build_unfactored.gv
 dot -Tpng < visualizations/src/basic_build_unfactored.gv > visualizations/out/basic_build_unfactored.png
 ```
 
