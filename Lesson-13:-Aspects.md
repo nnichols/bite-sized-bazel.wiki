@@ -1,13 +1,13 @@
 # Aspects
 
-Our repository has a growing collection of rules, and some new tools to simplify using them.
-However, with the new rules, we have a growing amount of complexity.
+Our repository has a growing collection of rules and new tools to simplify their use.
+However, with the new rules, we have increasing complexity.
 As the graph grows larger and larger, we'll need new tools in our mental toolkit to navigate the larger problem space.
 
 ## Following Dependencies
 
 Back in [Lesson 8,](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-8:-Build-Tools) we added a new rule target `//rules:one_hundred_twenty`.
-This used the rule named `product` to multiply all of its transitive dependencies, which equal 120.
+This used the rule named `product` to multiply all of its transitive dependencies, which equals 120.
 Let's say we wanted to see all of the factors of that rule target.
 Ultimately, we'd like to see something like:
 
@@ -15,7 +15,7 @@ $
 120 = 1*2*2*2*3*5
 $
 
-In our case, our dependencies are multiplied together so maybe we can use that information to get the answer we're looking for.
+In our case, our dependencies are multiplied together, so we might be able to use that information to get the answer we're looking for.
 [Lesson 4](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-4:-Dependency-Management) showed us how we can query all dependencies of a target.
 Let's start with that:
 
@@ -82,7 +82,7 @@ ERROR: Build did NOT complete successfully
 
 If we read the output, we see the following: `Label '//rules:two' is duplicated in the 'deps' attribute of rule 'four'`
 Adding the same dependency twice is an error.
-Which means we'd need to represent four a different way.
+Which means we'd need to represent four differently.
 Let's try using the `number` attribute instead.
 
 ```python
@@ -158,12 +158,12 @@ The `label_list` method we used to [define the attribute,](https://bazel.build/r
 
 For software dependencies, this is intuitive: Two identical instances of the same direct dependency would be redundant.
 For transitive dependencies, like `//rules:twenty_four` depending upon `//rules:two` through both `//rules:six` and `//rules:four`, the constraint is relaxed.
-Similar to [GoLang's philosophy on formatting,](https://go.dev/doc/effective_go#formatting) Bazel has taken the approach that the redundant information is incorrect.
+Similar to [GoLang's philosophy on formatting,](https://go.dev/doc/effective_go#formatting) Bazel has taken the approach that redundant information is incorrect.
 While it prevents our naive solution, it also helps prevent our real rule targets from incidentally accumulating accidental complexity.
 
 ## Enriching Dependencies
 
-We're now at an important decision making point: how important is understanding the factors of our `product` rules?
+We're now at an important decision-making point: how important is understanding the factors of our `product` rules?
 With what we've learned so far, we could:
 
 1. Extend the `product` rule to carry this information along the `NumberInfo` provider we wrote in [Lesson 7.](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-7:-Authoring-Rules)
@@ -172,24 +172,24 @@ With what we've learned so far, we could:
 Option 1 permanently increases the size and scope of both `NumberInfo` and `product`- making them more difficult to maintain in the future.
 Option 2 is a lot of similar code and configuration, and would need to be replicated in parallel to any `product` rule targets we wanted to know the factors of.
 
-Ultimately, the `product` rule already has the dependency information we care about and we want to reuse it.
+Ultimately, the `product` rule already has the dependency information we care about, and we want to reuse it.
 At the same time, if we don't know how important factorization is, we probably don't want to permanently embed that functionality into our build rules.
 
-Thankfully, Bazel has [Aspects](https://bazel.build/extending/aspects), which give us a third option.
+Thankfully, Bazel has [Aspects](https://bazel.build/extending/aspects), which gives us a third option.
 
 ### Understanding Aspects
 
 `BUILD` files describe the source code, tests, and artifacts that make up a package- as well as the dependencies between those files, artifacts, and other packages.
 We've been able to visualize those relationships with the dependency graph so far.
 Aspects are similar to rules: they both perform several actions and return one or more providers.
-However, aspects are attached to rule attributes, like `deps`, and not rule targets / macros.
+However, aspects are attached to rule attributes, like `deps`, and not rule targets/macros.
 
-Aspects follow the existing structure of our dependency graph, and apply to all applicable transitive dependencies.
-They can also be queried for independently of our normal targets, providing a lot of flexibility.
+Aspects follow the existing structure of our dependency graph and apply to all applicable transitive dependencies.
+They can also be queried independently of our normal targets, providing a lot of flexibility.
 
 ### Basic Aspects
 
-To being accumulating numeric factors together, we'll need a [provider](https://bazel.build/rules/lib/builtins/Provider) for our aspect:
+To begin accumulating numeric factors together, we'll need a [provider](https://bazel.build/rules/lib/builtins/Provider) for our aspect:
 
 ```sh
 mkdir providers
@@ -230,7 +230,7 @@ bzl_library(
 ```
 
 Like rules and macros, aspects are defined in `.bzl` files.
-We'll follow this repository's general organizational scheme, and make a directory for them.
+We'll follow this repository's general organizational scheme and make a directory for them.
 
 ```sh
 mkdir aspects
@@ -238,7 +238,7 @@ touch aspects/BUILD
 touch aspects/print_factors.bzl
 ```
 
-For our first attempt at implementing aspect to communicate factors, we'll follow what we did when we defined our first rule: seeing what we can print to STDOUT.
+For our first attempt at implementing an aspect to communicate factors, we'll follow what we did when we defined our first rule: seeing what we can print to STDOUT.
 Our linter, [buildifier](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-8:-Build-Tools), will discourage us from using the `print` function.
 However, we're just experimenting for now, so we'll disable that warning in this context.
 
@@ -261,7 +261,7 @@ def _factors_impl(_target, ctx):
     # Directly referencing an attribute which is undeclared by a rule target triggers an Error
     #     The `hasattr` method checks to make sure access is safe
     if hasattr(ctx.rule.attr, "number"):
-        # The product tules takes the product of all dependencies, as well as the `number` attribute
+        # The product rule takes the product of all dependencies, as well as the `number` attribute
         factors_list.append(ctx.rule.attr.number)
 
     # buildifier: disable=print
@@ -305,7 +305,7 @@ bzl_library(
 ```
 
 With all of that in place, we can begin using our aspect!
-Unlike rules, aspects can be applied to the `build` command directly.
+Unlike rules, aspects can be directly applied to the `build` command.
 This gives us a quick mechanism to test and use aspects without coupling them to our critical build code.
 Let's try it out:
 
@@ -408,7 +408,7 @@ We'll also update the `aspects/BUILD` file to make sure `aspects_source` contain
 
 ### Aspects in Rules
 
-You may find yourself executing specific builds with some of your custom aspects regularly.
+You may find yourself regularly executing specific builds with some of your custom aspects.
 However, it may not be useful information for every use of a rule.
 Rather than extending rules to contain the aspect's logic, we can write new rules to apply the aspects to existing targets.
 
@@ -590,10 +590,10 @@ If we wanted to see the factors for `//numbers:six`, we now have a choice:
 - Configure a `print_factors` rule target which depends upon `//numbers:six`
 - Extend an existing `print_factors` rule target to also depend upon `//numbers:six`
 
-We can now extend our graph depending on the information that we need, how frequently we need it, and what it's normally connected to.
+We can now choose where we need to extend our graph- depending on the information that we need, how frequently we need it, and what it's normally connected to.
 Right now, this information is only being sent to STDOUT.
 However, we've previously used rules to write results to a file.
-Let's create a new rule which writes factors to a JSON encoded document.
+Let's create a new rule that writes factors to a JSON-encoded document.
 
 ```sh
 touch rules/factors_file.bzl
@@ -674,7 +674,7 @@ INFO: 2 processes: 2 internal.
 INFO: Build completed successfully, 2 total actions
 ```
 
-For readability's sake, let's view the contents of `bazel-bin/numbers/factors.json` with some formatting applied.
+For readability's sake, let's view the contents of `bazel-bin/numbers/factors.json` formatted.
 The default `json.encode` function chooses the most compact encoding, which puts all of the content on a single line.
 
 ```json
@@ -704,7 +704,7 @@ Ultimately, aspects give us a mechanism to reuse the dependency graph for new fu
 They also provide a natural evolutionary path for developing new features with Bazel.
 
 - Dependency information can first be enriched with an aspect applied during command-line invocations
-- Frequently referred to aspect output can codified in standalone rules
+- Frequently referred to aspect output can be codified in standalone rules
 - Aspect output that needs to be used as a dependency elsewhere can be generated through more complex rules
 - Rules can be extended with additional functionality that is broadly required
 
@@ -721,20 +721,20 @@ Which looks like:
 
 ## Clean Up
 
-Now that we've extended the repository, we'll take a moment to perform some slight clean up.
+Now that we've extended the repository, we'll take a moment to perform some slight cleanup.
 The rules, aspects, and providers we've built will all need documentation at some point.
-We've also begun co-locating extensions to bazel based on type.
+We've also begun co-locating extensions to Bazel based on type.
 
 Before continuing on, we'll do the following:
 
-- Move the `NumberInfo` provider into it's own `.bzl` file in the `providers` package
+- Move the `NumberInfo` provider into its own `.bzl` file in the `providers` package
 - Update the `product` rule to load `NumberInfo` from its new location
 - Update all `bzl_library` rule targets to aggregate the `.bzl` files in their respective packages
 - Update any dependencies between `bzl_library` targets we've defined or refactored
 - Create `doc_hub/aspects.bzl` and `doc_hub/providers.bzl` to collect the references to our new build system extensions
 - Update `doc_hub/rules.bzl` to include references to our two new rules
 - Add `stardoc` rule targets for aspect and provider documentation
-- Update `//doc_hub:all_docs` to include our new stardoc targets.
+- Update `//doc_hub:all_docs` to include our new `stardoc` targets.
 
 Once these changes are complete, we can validate that our documentation still builds correctly:
 
