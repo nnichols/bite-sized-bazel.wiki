@@ -17,6 +17,13 @@ They can be used as input to multiple actions, but must be produced by exactly o
 
 First Encountered: [Lesson 3: Building Artifacts](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-3:-Building-Artifacts)
 
+## Aspects
+
+Aspects are a mechanism for extending rules.
+Aspects create additional actions and providers along their dependency edges.
+
+First Encountered: [Lesson 13: Aspects](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-13:-Aspects)
+
 ## .bazelrc
 
 The `.bazelrc` file is a configuration file that allows users to customize the behavior of the Bazel build system.
@@ -119,6 +126,8 @@ First Encountered: [Lesson 7: Authoring Rules](https://github.com/nnichols/bite-
 
 Graphs are directional relationships between nodes.
 Bazel internally constructs graphs to understand the relationships between targets, and the order in which they must be built.
+
+First Encountered: [Lesson 2: Creating Packages](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-2:-Creating-Packages)
 
 ### Action Graph
 

@@ -29,6 +29,8 @@ The lessons build upon each other incrementally, and [develop the repository](ht
   - Extends Bazel with rules that require their own, language-specific source code
 - [Lesson 12: Stardoc](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-12:-Stardoc)
   - Generating API documentation for custom Starlark rules.
+- [Lesson 13: Aspects](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-13:-Aspects)
+  - Communicating additional information along the edges of the build graph.
 
 ## Additional Resources
 

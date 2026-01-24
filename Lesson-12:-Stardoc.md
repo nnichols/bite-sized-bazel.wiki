@@ -501,6 +501,7 @@ alias(
 ```
 
 As we move forward, we'll continue to focus not only on the rule authors but also the rule consumers we would work with in the real world.
+Rules are the bread and butter mechanism for extending Bazel, so they are an important area of focus.
 
 ## State of the Repo
 
@@ -519,6 +520,8 @@ Which renders as:
 To compare your progress, you can view [these changes on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v12).
 
 [Previous - Lesson 11: Advanced Toolchains](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-11:-Advanced-Toolchains)
+|
+[Next - Lesson 13: Aspects](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-13:-Aspects)
 
 ## Further Reading
 
