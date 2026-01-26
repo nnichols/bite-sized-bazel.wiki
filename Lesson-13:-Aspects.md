@@ -11,9 +11,9 @@ This used the rule named `product` to multiply all of its transitive dependencie
 Let's say we wanted to see all of the factors of that rule target.
 Ultimately, we'd like to see something like:
 
-$$$
+$$
 120 = 1 * 2 * 2 * 2 * 3 * 5
-$$$
+$$
 
 In our case, our dependencies are multiplied together, so we might be able to use that information to get the answer we're looking for.
 [Lesson 4](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-4:-Dependency-Management) showed us how we can query all dependencies of a target.
@@ -342,9 +342,9 @@ For each transitive dependency of `//rules:one_hundred_twenty`, as well as that 
 
 While our rule targets did include dependencies on `//rules:one` more than necessary, we can see our output is remarkably close to what we were originally after:
 
-$$$
+$$
 120 = 1 * 2 * 2 * 2 * 3 * 5
-$$$
+$$
 
 Now that we've validated the aspect works the way we want it to, we'll create a version that does not print results out.
 
