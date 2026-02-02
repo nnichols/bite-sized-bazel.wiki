@@ -1,9 +1,9 @@
 # Modifying The Source Tree
 
-At the end of [Lesson 13,](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-13:-Aspects) we needed to perform several clean up tasks.
-The tasks resulted in a more consistent organizational structure, and better documentation for end users; however, they did take manual effort.
+At the end of [Lesson 13,](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-13:-Aspects) we needed to perform several cleanup tasks.
+The tasks resulted in a more consistent organizational structure and better documentation for end users; however, they did take manual effort.
 In [Lesson 8,](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-8:-Build-Tools) we learned how to programmatically manipulate both `BUILD` and `.bzl` files.
-Today we'll try to build our own tools which manipulate the source tree.
+Today, we'll try to build our own tools that manipulate the source tree.
 
 ## A Reminder
 
@@ -31,7 +31,7 @@ As a reminder, here's what we learned about at that time:
 > A project should always be able to run `bazel build //...` and `bazel test //...` successfully on its stable branch.
 
 So, how do we build and execute programs that modify our source tree with Bazel?
-The answer is with the `run` command; which is syntactic sugar for building and then executing a program.
+The answer is with the `run` command, which is syntactic sugar for building and then executing a program.
 While the process of building an artifact can't modify the source tree, there is nothing out-of-bounds about building an executable program to modify Bazel repositories, like [buildozer or buildifier,](https://github.com/bazelbuild/buildtools/tree/main) with Bazel- In fact, both tools are built in a shared Bazel repository.
 
 ## Directory Structure
@@ -59,7 +59,7 @@ Let's refer to [Bazel's documentation](https://bazel.build/remote/output-directo
 
 - `/private/var/tmp/`
   - This is the `outputRoot`, and is the parent-most folder for the state of Bazel output.
-    The exact path is dependent upon user configuration, the host operating system, and the exact version(s) of Bazel in use.
+    The exact path depends user configuration, the host operating system, and the exact version(s) of Bazel in use.
 - `_bazel_nnichols/`
   - This is the `outputUserRoot`: a subdirectory of the `outputRoot` for a specific user.
     Bazel can share the `outputRoot` across multiple users of the same directory space.
@@ -82,15 +82,15 @@ Let's refer to [Bazel's documentation](https://bazel.build/remote/output-directo
     For example, those produced by building `clojure_binary` or `java_binary` rule targets.
 - `toolchains/clojure/pwd.runfiles/`
   - This is the `runfiles` symlink.
-    It contains the content we specified in the `runfiles` attribute of the `DefaultInfo` provider in the implementation of our `clojure_binary` rule.
+    It contains the content specified by the `runfiles` attribute of the `DefaultInfo` provider in the implementation of our `clojure_binary` rule.
 - `_main`
   - This is the directory in which the shell script that executes our binary evaluates.
 
-In this path, we see that many of the subdirectories contain information that can and will change over time.
+In this path, we see that many subdirectories contain information that can and will change over time.
 If we updated our program to traverse this path upwards, we would need to handle multiple, fragile routes.
 It would need to consider:
 
-- The current version of Bazel running
+- The current version of Bazel
 - The current user executing the command
 - The SHA of the repository
 - The host machine's operating system and CPU architecture
@@ -252,8 +252,8 @@ INFO: Running command line: bazel-bin/toolchains/clojure/pwd
 
 So, what's the difference between the two?
 The Java executable our clojure toolchain is built on top of is loaded into the `runfiles` of our binary rule target.
-By leaving that directory, the relative path to our dependency is no longer the same.
-To resolve that, we'll need to use another environment variable which refers to the full path we see when we execute `//toolchains/clojure:pwd_workspace`.
+By leaving that directory, the relative path to our dependency changed.
+To resolve that, we'll need to use another environment variable, which refers to the full path we see when we execute `//toolchains/clojure:pwd_workspace`.
 That path is supplied through the environment variable `BAZEL_ROOT`.
 
 Our rule now looks like:
@@ -379,7 +379,7 @@ Now that we have a reference to the current directory, let's do something useful
 
 For the last two Lessons, we've been using [Stardoc](https://github.com/bazelbuild/stardoc) to generate API documentation for rules, macros, providers, and aspects.
 The content of this documentation is helpful, but as it stands, we have to build the documentation and find the appropriate artifacts to view them.
-Let's see if we can make the documentation part of the repository's source code.
+Let's make the documentation part of the repository's source code.
 We'll write a new `clojure_binary` rule target to do that.
 
 ```sh
@@ -434,7 +434,7 @@ And we'll introduce the following code:
     (copy-file source-filepath output-filepath)))
 ```
 
-In the above, we'll pass references to a built artifact as well as a path to copy the content to.
+In the above, we'll pass references to a built artifact and a path to copy the content to.
 To try the rule out, we'll need to update `duc_hub`'s `BUILD` file.
 First, we'll load the `clojure_library` and `clojure_binary` rules:
 
@@ -501,7 +501,7 @@ less ./generated/api-documentation.md
 
 ### Path Dependencies
 
-In the previous example, our rule target explicitly executed from the workspace directory.
+In the previous example, our rule target was explicitly executed from the workspace directory.
 A natural question to ask is _"What if we didn't set that attribute?"_
 Let's try it out by adding another `clojure_binary` rule target:
 
@@ -547,11 +547,11 @@ Earlier in this lesson, we highlighted a line from Bazel's official documentatio
 > A project should always be able to run `bazel build //...` and `bazel test //...` successfully on its stable branch.
 
 We're now in a state where we can use the Bazel CLI to potentially modify the workspace prior to invoking `bazel build //...` or `bazel test //...`.
-However, that would undermine the both the spirit of the recommendation.
+However, that would undermine the spirit of the recommendation.
 For our scripts to adhere to this guidance, we should:
 
-- Only depend upon artifacts which have been built by Bazel.
-  - Thankfully, `bazelisk run` will build all depended upon targets prior to execution.
+- Only depend upon artifacts that have been built by Bazel.
+  - Thankfully, `bazelisk run` will build all dependencies prior to execution.
 - Produce content which is generally exists outside of the dependency graph
 
 For the second bullet point, there is an additional configuration file we can add to the repository: `.bazelignore`
@@ -606,7 +606,7 @@ INFO: 0 processes.
 ERROR: Build did NOT complete successfully
 ```
 
-Going forward, we'll need to be intentional about where our programs execute, and what is part of the source tree.
+Going forward, we'll need to be intentional about where our programs execute and what is part of the source tree.
 
 ## State of the Repo
 
