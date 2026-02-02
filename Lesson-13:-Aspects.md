@@ -762,6 +762,8 @@ Which renders as:
 As always, you can view [the changes from this Lesson on GitHub](https://github.com/nnichols/bite-sized-bazel/tree/v13).
 
 [Previous - Lesson 12: Stardoc](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-12:-Stardoc)
+|
+[Next - Lesson 14: Modifying The Source Tree](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-14:-Modifying-The-Source-Tree)
 
 ## Further Reading
 

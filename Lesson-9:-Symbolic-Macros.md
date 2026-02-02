@@ -125,7 +125,8 @@ This is not only verbose, but the invocations are very repetitive- we have to ma
 
 ### A Quick Aside
 
-While writing the above rule, a thought may have occurred to you, "Can I write the `.png` to `visualizations/out` directly? Can my `genrule` also run `cp` to move the file for me?"
+While writing the above rule, a thought may have occurred to you, "Can I write the `.png` to `visualizations/out` directly?
+Can my `genrule` also run `cp` to move the file for me?"
 
 This is one of the core philosophical differences between Bazel and other build tools you may have used in the past- modifying the current workspace or module as a side-effect of evaluating rules is actively discouraged.
 One of Bazel's core principles is that builds must be reproducible.

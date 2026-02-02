@@ -20,6 +20,8 @@
 - [Bazel Platforms Reference](https://bazel.build/extending/platforms)
 - [Bazel Platforms Repo](https://github.com/bazelbuild/platforms)
 - [Bazel Attributes](https://bazel.build/rules/lib/toplevel/attr)
+- [Bazel Best Practices](https://bazel.build/configure/best-practices)
+- [.bazelignore](https://bazel.build/run/bazelrc#bazelignore)
 
 ### Developer Tooling
 

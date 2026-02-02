@@ -15,6 +15,7 @@
   - [Lesson 11: Advanced Toolchains](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-11:-Advanced-Toolchains)
   - [Lesson 12: Stardoc](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-12:-Stardoc)
   - [Lesson 13: Aspects](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-13:-Aspects)
+  - [Lesson 14: Modifying The Source Tree](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-14:-Modifying-The-Source-Tree)
 - [Repository States](https://github.com/nnichols/bite-sized-bazel)
   - [v1](https://github.com/nnichols/bite-sized-bazel/tree/v1)
   - [v2](https://github.com/nnichols/bite-sized-bazel/tree/v2)
@@ -29,3 +30,4 @@
   - [v11](https://github.com/nnichols/bite-sized-bazel/tree/v11)
   - [v12](https://github.com/nnichols/bite-sized-bazel/tree/v12)
   - [v13](https://github.com/nnichols/bite-sized-bazel/tree/v13)
+  - [v14](https://github.com/nnichols/bite-sized-bazel/tree/v14)

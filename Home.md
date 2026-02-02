@@ -31,6 +31,8 @@ The lessons build upon each other incrementally, and [develop the repository](ht
   - Generating API documentation for custom Starlark rules.
 - [Lesson 13: Aspects](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-13:-Aspects)
   - Communicating additional information along the edges of the build graph.
+- [Lesson 14: Modifying The Source Tree](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-14:-Modifying-The-Source-Tree)
+  - Develops executable targets that update the repository's source code.
 
 ## Additional Resources
 
