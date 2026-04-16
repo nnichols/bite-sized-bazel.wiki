@@ -101,7 +101,7 @@ Here's a brief overview of what was created:
   Every action will access information relative to this directory.
   In remote builds, or builds executed in containers, the execution will mimic this structure.
 - `bazel-bin/`: This is a symlink to the most recently built binaries.
-  As we build targets, executable output files will be placed in this directory.
+  As we build targets, output files will be placed in this directory.
   Bazel will always create this symlink, even if there are no built targets.
 - `bazel-out/`: This is a symlink to what Bazel calls the `outputPath`.
   All of the output files from builds will be placed in this directory.

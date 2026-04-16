@@ -373,7 +373,7 @@ def _factors_impl(_target, ctx):
     # Directly referencing an attribute which is undeclared by a rule target triggers an Error
     #     The `hasattr` method checks to make sure access is safe
     if hasattr(ctx.rule.attr, "number"):
-        # The product tules takes the product of all dependencies, as well as the `number` attribute
+        # The product rules takes the product of all dependencies, as well as the `number` attribute
         factors_list.append(ctx.rule.attr.number)
 
     # Like rules, we need to pass information down to our dependents

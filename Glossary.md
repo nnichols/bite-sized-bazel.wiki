@@ -5,7 +5,7 @@ These are the most important terms to understand while learning Bazel.
 ## Action
 
 Actions are commands Bazel coordinates that transform input artifacts into output artifacts.
-They are defined in BUILD files, and can be either built-in actions provided by Bazel, or custom actions defined by users.
+They are defined in rule implementations in `.bzl` files, and can be either built-in actions provided by Bazel, or custom actions defined by users.
 Actions are the fundamental building blocks of Bazel's build system, and are used to compile code, link libraries, run tests, and perform other tasks.
 
 First Encountered: [Lesson 1: Installing Bazel](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-1:-Installing-Bazel)
@@ -50,7 +50,7 @@ First Encountered: [Lesson 1: Installing Bazel](https://github.com/nnichols/bite
 
 Build files, named `BUILD` or `BUILD.bazel`, are the configuration files that tell Bazel what software to build, how to build it, and what its dependencies are.
 Bazel parses BUILD files to generate a target graph, which determines that actions must be completed to build the intermediate and final artifacts.
-BUILD files also indicate that the current directory, and all of it sub-directories which contain BUILD files, are part of the same package.
+A BUILD file defines exactly one package: the directory it lives in, plus any sub-directories that do not contain their own BUILD file. Sub-directories that contain their own BUILD file are separate, independent packages.
 If a directory contains both a file named `BUILD` and `BUILD.bazel`, Bazel will use `BUILD.bazel` and ignore `BUILD`.
 
 First Encountered: [Lesson 2: Creating Packages](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-2:-Creating-Packages)
@@ -174,7 +174,7 @@ First Encountered: [Lesson 2: Creating Packages](https://github.com/nnichols/bit
 
 ## Repository
 
-Repositories are directory trees with a `MODULE.bazel` file in their root.
+Repositories are directory trees containing source files and BUILD files that Bazel can build from. The root repository is identified by a `MODULE.bazel` file; external repositories fetched as dependencies do not require one.
 The tree contains all of the source files, BUILD files, and other resources needed to build the software defined by the module.
 
 First Encountered: [Lesson 1: Installing Bazel](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-1:-Installing-Bazel)
@@ -255,7 +255,7 @@ First Encountered: [Lesson 2: Creating Packages](https://github.com/nnichols/bit
 
 ## Toolchain
 
-Toolchains are the language-specific tools used to build output artifacts.
+Toolchains are platform-specific tools and configurations Bazel uses to build output artifacts.
 They contain the compilers, linkers, interpreters, and other tools needed to build and run software.
 
 First Encountered: [Lesson 3: Building Artifacts](https://github.com/nnichols/bite-sized-bazel/wiki/Lesson-3:-Building-Artifacts)

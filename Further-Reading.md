@@ -16,7 +16,7 @@
 - [Symbolic Macros](https://bazel.build/extending/macros)
 - [Symbolic Macro Tutorial](https://bazel.build/rules/macro-tutorial)
 - [Bazel Toolchains](https://bazel.build/extending/toolchains)
-- [Bazel Repository Rules](https://bazel.build/versions/7.4.0/extending/repo)
+- [Bazel Repository Rules](https://bazel.build/extending/repo)
 - [Bazel Platforms Reference](https://bazel.build/extending/platforms)
 - [Bazel Platforms Repo](https://github.com/bazelbuild/platforms)
 - [Bazel Attributes](https://bazel.build/rules/lib/toplevel/attr)

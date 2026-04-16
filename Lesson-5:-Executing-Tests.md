@@ -115,7 +115,7 @@ $ ls bazel-testlogs/libraries/stdlib/python/strings_test
 test.cache_status     test.log              test.outputs          test.outputs_manifest test.raw_splitlogs    test.xml
 ```
 
-Under the hood, Bazel writes jUnit files to keep track of the output and status of test execution.
+Under the hood, jUnit XML files are used to keep track of the output and status of test execution. These are written by the test runner and collected by Bazel.
 We can see what Python's unit testing library would have written to stdout by reading the relevant XML file:
 
 ```xml

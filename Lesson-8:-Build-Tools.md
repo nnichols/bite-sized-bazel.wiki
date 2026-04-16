@@ -234,7 +234,7 @@ print_binary(
 )
 ```
 
-Instead of opening a file to view that rule, we can also ask `buildifier` to print it for us:
+Instead of opening a file to view that rule, we can also ask `buildozer` to print it for us:
 
 ```sh
 $ buildozer 'print rule' //rules:print
